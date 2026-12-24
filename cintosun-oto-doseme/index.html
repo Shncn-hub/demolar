@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cintosun Oto Döşeme | Engin Cintosun — Nazilli / Aydın</title>
+  <meta name="description" content="Nazilli Yeni Sanayi Sitesi Cintosun Oto Döşeme (Engin Cintosun). Oto koltuk döşeme, tavan kaplama, direksiyon kaplama, motosiklet koltuğu ve araç içi dizayn." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0a09;
+      --surface: #161311;
+      --surface-2: #201b18;
+      --accent: #e09132;
+      --accent-bright: #f5b041;
+      --green: #22c55e;
+      --text: #fafaf9;
+      --muted: #a8a29e;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Bar */
+    .top-strip {
+      background: #1c1917;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .top-strip-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .top-strip strong { color: var(--accent-bright); }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(12, 10, 9, 0.90);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; height: 72px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--text);
+    }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-bright), #b45309);
+      color: #0c0a09; font-weight: 800; font-size: 18px;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(224, 145, 50, 0.3);
+    }
+    .brand-text strong { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.15; }
+    .brand-text span { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none; transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-bright), var(--accent)); color: #0c0a09; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-wa { background: var(--green); color: #052e16; }
+    .btn-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.18); }
+    .btn-outline:hover { background: rgba(255,255,255,0.06); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      background:
+        radial-gradient(640px 340px at 85% 15%, rgba(224, 145, 50, 0.16), transparent 70%),
+        radial-gradient(480px 280px at 10% 85%, rgba(180, 83, 9, 0.10), transparent 70%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 38px; align-items: center;
+    }
+    .rating-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(224, 145, 50, 0.12);
+      border: 1px solid rgba(224, 145, 50, 0.35);
+      color: var(--accent-bright); font-size: 13px; font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.12; font-weight: 800; letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    h1 span { color: var(--accent-bright); }
+    .hero-desc { color: var(--muted); font-size: 16.5px; margin-bottom: 26px; max-width: 540px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      padding-top: 22px; border-top: 1px dashed rgba(224, 145, 50, 0.25);
+    }
+    .stat strong { display: block; font-size: 22px; font-weight: 800; color: var(--text); }
+    .stat span { font-size: 12.5px; color: var(--muted); }
+
+    /* Quote Card */
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid rgba(224, 145, 50, 0.24);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      position: relative;
+    }
+    .quote-card::before {
+      content: "";
+      position: absolute; inset: 8px;
+      border: 1px dashed rgba(224, 145, 50, 0.16);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+    .quote-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .quote-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .field { margin-bottom: 13px; position: relative; z-index: 1; }
+    .field label {
+      display: block; font-size: 11.5px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 14px; font-family: inherit;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+    .tip-box {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.24);
+      border-radius: 10px; padding: 10px 13px; margin: 14px 0 16px;
+      font-size: 12.5px; color: #bbf7d0; position: relative; z-index: 1;
+    }
+
+    /* Sections */
+    section { padding: 60px 0; }
+    .sec-head { margin-bottom: 34px; }
+    .sec-head .eyebrow {
+      font-size: 12px; font-weight: 800; color: var(--accent-bright);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+    }
+    .sec-head h2 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; letter-spacing: -0.6px; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 620px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(224, 145, 50, 0.4); }
+    .icon-badge {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: rgba(224, 145, 50, 0.12);
+      border: 1px solid rgba(224, 145, 50, 0.22);
+      display: grid; place-items: center; font-size: 21px; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Process / Why Us */
+    .alt-bg {
+      background: rgba(255,255,255,0.015);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .why-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .why-num { font-size: 13px; font-weight: 800; color: var(--accent-bright); margin-bottom: 8px; }
+    .why-item h4 { font-size: 16px; margin-bottom: 6px; }
+    .why-item p { font-size: 13.5px; color: var(--muted); }
+
+    /* Reviews */
+    .stars { color: var(--accent-bright); font-size: 15px; letter-spacing: 2px; margin-bottom: 10px; }
+    .reviewer { margin-top: 14px; font-size: 13px; font-weight: 700; }
+    .reviewer span { color: var(--muted); font-weight: 400; }
+
+    /* Contact & Map */
+    .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: stretch; }
+    .info-cards { display: grid; gap: 12px; margin-top: 18px; }
+    .info-row {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px 16px; font-size: 14px;
+    }
+    .info-row strong { display: block; font-size: 13px; color: var(--accent-bright); margin-bottom: 2px; }
+    .info-row a { color: var(--text); text-decoration: none; font-weight: 700; }
+    .map-box {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+      min-height: 320px; background: var(--surface); display: flex; flex-direction: column;
+    }
+    .map-box iframe { width: 100%; flex: 1; min-height: 270px; border: 0; filter: contrast(1.04); }
+    .map-footer {
+      padding: 12px 16px; background: var(--surface-2);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0 18px;
+      text-align: center; color: var(--muted); font-size: 13px;
+    }
+
+    /* Sticky Mobile Action Bar */
+    .mobile-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(12, 10, 9, 0.95); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      display: none; gap: 10px;
+    }
+    .mobile-bar a { flex: 1; padding: 12px 10px; font-size: 14px; }
+
+    .floating-wa {
+      position: fixed; right: 22px; bottom: 22px; z-index: 55;
+      background: var(--green); color: #052e16; font-weight: 800;
+      padding: 13px 20px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.35);
+      display: inline-flex; align-items: center; gap: 8px; font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .why-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .floating-wa { display: none; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>📍 <strong>Yeni Sanayi Sitesi, 523. Sk. (D/9 Blok)</strong> • Nazilli / Aydın</span>
+      <span>📞 Engin Cintosun: <strong>0544 528 94 40</strong></span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">C</div>
+        <div class="brand-text">
+          <strong>Cintosun Oto Döşeme</strong>
+          <span>Engin Cintosun • Nazilli</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#neden-biz">Neden Biz?</a>
+        <a href="#yorumlar">Yorumlar</a>
+        <a href="#iletisim">Adres & Harita</a>
+        <a href="tel:+905445289440" class="btn btn-primary">📞 0544 528 94 40</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="rating-pill">★ 4,5 Google Puanı • 48 Müşteri Yorumu • Nazilli</div>
+        <h1>Aracınızın İçini <span>İlk Günkü Şıklığına</span> Kavuşturuyoruz</h1>
+        <p class="hero-desc">
+          <strong>Engin Cintosun</strong> ustalığıyla oto koltuk döşeme, sarkan tavan kaplama, direksiyon dikimi, motosiklet koltuğu ve özel araç içi dizayn — Nazilli Yeni Sanayi Sitesi'nde temiz, titiz ve garantili işçilik.
+        </p>
+        <div class="hero-cta">
+          <a href="https://wa.me/905445289440?text=Merhaba%20Engin%20Usta%2C%20oto%20d%C3%B6%C5%9Feme%20hakk%C4%B1nda%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp'tan Fiyat Al</a>
+          <a href="tel:+905445289440" class="btn btn-outline">📞 Hemen Ara: 0544 528 94 40</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>4,5 ★</strong><span>Google Müşteri Puanı</span></div>
+          <div class="stat"><strong>48+</strong><span>Onaylı Müşteri Yorumu</span></div>
+          <div class="stat"><strong>1. Sınıf</strong><span>Kumaş, Deri & İşçilik</span></div>
+        </div>
+      </div>
+
+      <div class="quote-card" id="teklif">
+        <h3>WhatsApp Hızlı Fiyat Teklifi</h3>
+        <p class="sub">Aracınızı ve işlemi seçin, mesajınız Engin Usta'ya hazır açılsın.</p>
+        <div class="field">
+          <label>Araç Marka / Model / Yıl</label>
+          <input type="text" id="carInfo" placeholder="Örn: Volkswagen Passat 2017 veya Honda PCX" />
+        </div>
+        <div class="field">
+          <label>İstediğiniz İşlem</label>
+          <select id="servicePick">
+            <option value="Sarkan Oto Tavan Kaplama">Sarkan Oto Tavan Kaplama</option>
+            <option value="Komple Oto Koltuk Döşeme / Kılıf">Komple Oto Koltuk Döşeme / Kılıf</option>
+            <option value="Koltuk Yırtık / Sünger Tamiri">Koltuk Yırtık / Sünger Tamiri</option>
+            <option value="Direksiyon & Vites Körüğü Kaplama">Direksiyon & Vites Körüğü Kaplama</option>
+            <option value="Motosiklet Sele (Koltuk) Döşemesi">Motosiklet Sele (Koltuk) Döşemesi</option>
+            <option value="Kapı Pandizot / Taban Halısı / Özel Dizayn">Kapı Pandizot / Taban Halısı / Özel Dizayn</option>
+            <option value="Özel Ölçü Oto Paspas">Özel Ölçü Oto Paspas</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Kısa Not (İsteğe Bağlı)</label>
+          <input type="text" id="extraNote" placeholder="Örn: Siyah alkantara olsun, şoför koltuğu yan destek yırtık" />
+        </div>
+        <div class="tip-box">
+          📸 <strong>İpucu:</strong> WhatsApp açılınca koltuk veya tavanın fotoğrafını eklerseniz çok daha net fiyat verebiliriz.
+        </div>
+        <button class="btn btn-wa" style="width:100%; position:relative; z-index:1;" onclick="openWhatsApp()">
+          💬 WhatsApp'tan Engin Usta'ya Sor
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="hizmetler">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Uzmanlık Alanlarımız</div>
+        <h2>Cintosun Oto Döşeme Hizmetleri</h2>
+        <p>Binek otomobil, hafif ticari araç ve motosikletler için sıfırdan kaplama, yenileme ve lokal tamir çözümleri.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-badge">💺</div>
+          <h3>Oto Koltuk Döşeme & Kılıf</h3>
+          <p>Orijinal dokuya uygun kumaş, suni/hakiki deri ve araca özel dikim koltuk kılıfları. Yırtık, sigara yanığı ve çöken sünger onarımı.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">🚘</div>
+          <h3>Sarkan Tavan Kaplama</h3>
+          <p>Zamanla sarkma yapan araç tavanlarını yüksek ısıya dayanıklı yapıştırıcı ve orijinal tavan kumaşıyla kusursuz şekilde yeniliyoruz.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">🛞</div>
+          <h3>Direksiyon & Vites Kaplama</h3>
+          <p>Aşınmış direksiyon simidi ve vites körüklerini el dikişi, kaymaz deri ve dilediğiniz dikiş rengiyle fabrika çıkışı görünümüne kavuşturuyoruz.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">🏍️</div>
+          <h3>Motosiklet Koltuğu (Sele)</h3>
+          <p>Scooter, touring ve cross motosikletler için su geçirmez, kaymaz, uzun yolda konfor sağlayan özel sünger ve sele döşemesi.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">✨</div>
+          <h3>Araç İçi Dizayn & Kapı Döşeme</h3>
+          <p>Kapı içi pandizot kaplama, kolçak yenileme, taban halısı ve aracınıza özel renk kombinasyonlu iç tasarım uygulamaları.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">🧩</div>
+          <h3>Özel Ölçü Paspas & Detay İşleri</h3>
+          <p>Aracınızın taban ölçüsüne birebir oturan özel kesim oto paspas, bagaj kaplama ve kaporta-döşeme uyum çalışmaları.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="neden-biz" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Nazilli'de Güvenin Adresi</div>
+        <h2>Neden Cintosun Oto Döşeme?</h2>
+        <p>Yılların sanayi tecrübesi, söz verilen zamanda teslim ve titiz el işçiliği.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-num">01 / USTALIK</div>
+          <h4>Yılların Tecrübesi</h4>
+          <p>Her marka ve model aracın koltuk, tavan ve trim yapısını bilen deneyimli ekip.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02 / KALİTE</div>
+          <h4>Dayanıklı Malzeme</h4>
+          <p>Güneşte solmayan, kısa sürede sarkma veya açma yapmayan 1. sınıf kumaş ve deri seçimi.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03 / ŞEFFAFLIK</div>
+          <h4>Önceden Net Fiyat</h4>
+          <p>İşleme başlamadan malzeme seçimi ve toplam fiyat netleştirilir, sürpriz masraf çıkmaz.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04 / HIZ</div>
+          <h4>Söz Verilen Sürede Teslim</h4>
+          <p>Randevulu çalışarak aracınızı günlerce bekletmeden temiz şekilde teslim ediyoruz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="yorumlar">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Müşteri Memnuniyeti</div>
+        <h2>Google'da 4,5 ★ (48 Yorum)</h2>
+        <p>Nazilli ve çevresinden aracını bize emanet eden sürücülerin değerlendirmeleri.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>"Engin Bey işinin ehli, çok titiz çalışıyor. Sarkan tavan döşememiz orijinalinden farksız oldu, eline sağlık ustam."</p>
+          <div class="reviewer">Google Müşteri Değerlendirmesi <span>• Nazilli</span></div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>"Hem esnaflığı hem işçiliği dört dörtlük. Koltuk yırtığını ve süngerini sıfır gibi topladılar, fiyatı da gayet makul."</p>
+          <div class="reviewer">Google Müşteri Değerlendirmesi <span>• Aydın</span></div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>"Nazilli Sanayi'de güvenerek araç bırakabileceğiniz nadir yerlerden. Direksiyon ve kılıf dikimi beklediğimden çok daha şık oldu."</p>
+          <div class="reviewer">Google Müşteri Değerlendirmesi <span>• Nazilli</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">İletişim & Konum</div>
+        <h2>Atölyemize Bekleriz</h2>
+        <p>Aracınızla uğrayın, kumaş ve deri kartelamızı yerinde inceleyip birlikte karar verelim.</p>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="info-cards" style="margin-top:0;">
+            <div class="info-row">
+              <span style="font-size:20px;">👤</span>
+              <div><strong>Yetkili Usta</strong>Engin Cintosun — Cintosun Oto Döşeme</div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">📞</span>
+              <div><strong>Telefon & WhatsApp</strong><a href="tel:+905445289440">0544 528 94 40</a></div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">📍</span>
+              <div><strong>Adres</strong>Yeni Sanayi Sitesi, 523. Sokak (D/9 Blok), 09900 Nazilli / Aydın</div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">🕒</span>
+              <div><strong>Çalışma Saatleri</strong>Pazartesi – Cumartesi: 08:30 – 19:00</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+            <a href="tel:+905445289440" class="btn btn-primary" style="flex:1;">📞 Hemen Ara</a>
+            <a href="https://wa.me/905445289440?text=Merhaba%20Engin%20Usta%2C%20konum%20ve%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa" style="flex:1;">💬 WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            title="Cintosun Oto Döşeme Nazilli Harita"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Cintosun+Oto+D%C3%B6%C5%9Feme+Nazilli+Ayd%C4%B1n&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+          <div class="map-footer">
+            <span style="color:var(--muted);">Yeni Sanayi Sitesi • Nazilli</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Cintosun+Oto+D%C3%B6%C5%9Feme+Nazilli+Ayd%C4%B1n" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px; font-size:13px;">📍 Yol Tarifi Al</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 Cintosun Oto Döşeme (Engin Cintosun) • Nazilli / Aydın • Tüm Hakları Saklıdır.</div>
+  </footer>
+
+  <a href="https://wa.me/905445289440?text=Merhaba%20Engin%20Usta%2C%20oto%20d%C3%B6%C5%9Feme%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="floating-wa">
+    💬 WhatsApp Fiyat Al
+  </a>
+
+  <div class="mobile-bar">
+    <a href="tel:+905445289440" class="btn btn-primary">📞 Hemen Ara</a>
+    <a href="https://wa.me/905445289440?text=Merhaba%20Engin%20Usta%2C%20oto%20d%C3%B6%C5%9Feme%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+  </div>
+
+  <script>
+    function openWhatsApp() {
+      const car = document.getElementById('carInfo').value.trim() || "Belirtilmedi";
+      const srv = document.getElementById('servicePick').value;
+      const note = document.getElementById('extraNote').value.trim();
+      let msg = `Merhaba Engin Usta, web sitenizden yazıyorum.\nAraç: ${car}\nİşlem: ${srv}`;
+      if (note) msg += `\nNot: ${note}`;
+      msg += `\nFiyat ve uygunluk bilgisi alabilir miyim?`;
+      const url = "https://wa.me/905445289440?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
