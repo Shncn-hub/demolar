@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demir Oto Özel Servis | Bakım, Diagnostik & 7/24 Yol Yardım</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #1a2030;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .demo-banner {
+      background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .demo-banner span { opacity: 0.9; font-weight: 400; }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 13, 18, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 19px; letter-spacing: -0.4px;
+      text-decoration: none; color: var(--text);
+    }
+    .logo-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      display: grid; place-items: center; font-weight: 800; color: #0b0d12;
+    }
+    .nav-links { display: flex; gap: 26px; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #0b0d12; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-whatsapp { background: var(--green); color: #052e16; }
+    .btn-whatsapp:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.06); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      background:
+        radial-gradient(600px 320px at 80% 10%, rgba(245, 158, 11, 0.16), transparent 70%),
+        radial-gradient(500px 300px at 10% 80%, rgba(34, 197, 94, 0.08), transparent 70%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--accent-hover); font-size: 13px; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 4.5vw, 50px);
+      line-height: 1.12; font-weight: 800; letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 17px; margin-bottom: 28px; max-width: 540px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .trust-row {
+      display: flex; flex-wrap: wrap; gap: 24px;
+      padding-top: 22px; border-top: 1px solid var(--border);
+    }
+    .trust-item strong { display: block; font-size: 22px; font-weight: 800; color: var(--text); }
+    .trust-item span { font-size: 13px; color: var(--muted); }
+
+    /* Interactive Booking Card */
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .booking-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .booking-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 14px; font-family: inherit;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+    .estimate-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px dashed rgba(245, 158, 11, 0.4);
+      border-radius: 12px; padding: 12px 14px; margin: 16px 0;
+      font-size: 13px; color: #fde68a;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { margin-bottom: 36px; }
+    .section-head h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 8px; }
+    .section-head p { color: var(--muted); font-size: 15px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(245,158,11,0.35); }
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent); display: grid; place-items: center;
+      font-size: 20px; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Reviews */
+    .review-stars { color: var(--accent); font-size: 15px; margin-bottom: 10px; letter-spacing: 2px; }
+    .review-author { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--text); }
+    .review-author span { color: var(--muted); font-weight: 400; }
+
+    /* Contact / Map */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .info-list { list-style: none; display: grid; gap: 14px; margin-top: 16px; }
+    .info-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: var(--surface-2); padding: 14px; border-radius: 12px; font-size: 14px;
+    }
+    .map-mock {
+      background: linear-gradient(135deg, #162033, #0f172a);
+      border: 1px solid var(--border); border-radius: 16px;
+      min-height: 280px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 24px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0; text-align: center; color: var(--muted); font-size: 13px;
+    }
+    .floating-wa {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      background: var(--green); color: #052e16; font-weight: 800;
+      padding: 14px 20px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.35);
+      display: flex; align-items: center; gap: 8px; font-size: 14px;
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    CANLI ÖNİZLEME DEMOSU — <span>Bu tasarım işletmenize özel olarak marka adınız, fotoğraflarınız ve telefonunuzla uyarlanır.</span>
+  </div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-badge">D</div>
+        Demir Oto Servis
+      </a>
+      <div class="nav-links">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#yorumlar">Müşteri Yorumları</a>
+        <a href="#iletisim">Konum & İletişim</a>
+        <a href="tel:+905550000000" class="btn btn-primary">📞 Hemen Ara</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">★ 4.9 Google Puanı • Aynı Gün Teslim</div>
+        <h1>Aracınız İçin <span>Güvenilir, Şeffaf</span> Özel Oto Servis</h1>
+        <p>
+          Sürpriz fatura yok. İşlem öncesi net fiyat onayı, garantili orijinal yedek parça ve bilgisayarlı arıza tespiti ile aracınız emin ellerde.
+        </p>
+        <div class="hero-actions">
+          <a href="#randevu" class="btn btn-whatsapp">💬 WhatsApp'tan Fiyat Al</a>
+          <a href="tel:+905550000000" class="btn btn-outline">📞 0555 000 00 00</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><strong>15+ Yıl</strong><span>Ustalık Tecrübesi</span></div>
+          <div class="trust-item"><strong>3.200+</strong><span>Mutlu Araç Sahibi</span></div>
+          <div class="trust-item"><strong>1 Yıl</strong><span>İşçilik Garantisi</span></div>
+        </div>
+      </div>
+
+      <div class="booking-card" id="randevu">
+        <h3>Hızlı Randevu & Ön Fiyat</h3>
+        <p class="sub">Bilgileri seçin, WhatsApp mesajınız otomatik hazırlansın.</p>
+        <div class="field">
+          <label>Araç Marka / Model / Yıl</label>
+          <input type="text" id="carModel" placeholder="Örn: Renault Megane 2019 1.5 dCi" />
+        </div>
+        <div class="field">
+          <label>İstediğiniz İşlem</label>
+          <select id="serviceType" onchange="updateEstimate()">
+            <option value="Periyodik Yağ & Filtre Bakımı">Periyodik Yağ & Filtre Bakımı</option>
+            <option value="Fren Balata & Disk Değişimi">Fren Balata & Disk Değişimi</option>
+            <option value="Bilgisayarlı Arıza Tespiti (Diagnostik)">Bilgisayarlı Arıza Tespiti (Diagnostik)</option>
+            <option value="Triger Seti & Ağır Bakım">Triger Seti & Ağır Bakım</option>
+            <option value="Akü / Klima / Elektrik Bakımı">Akü / Klima / Elektrik Bakımı</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tercih Edilen Gün</label>
+          <select id="daySelect">
+            <option>Bugün içinde</option>
+            <option>Yarın sabah (09:00 - 12:00)</option>
+            <option>Yarın öğleden sonra (13:00 - 18:00)</option>
+            <option>Cumartesi</option>
+          </select>
+        </div>
+        <div class="estimate-box" id="estimateBox">
+          ⏱ Ortalama işlem süresi: <strong>45 – 60 dk</strong> • Ücretsiz genel alt takım kontrolü dahildir.
+        </div>
+        <button class="btn btn-whatsapp" style="width:100%" onclick="sendWhatsApp()">
+          💬 WhatsApp'ta Randevu Oluştur
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="hizmetler">
+    <div class="container">
+      <div class="section-head">
+        <h2>Başlıca Servis Hizmetlerimiz</h2>
+        <p>Tüm binek ve hafif ticari araçlarda profesyonel bakım ve onarım çözümleri.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">🛢️</div>
+          <h3>Periyodik Bakım</h3>
+          <p>Üretici onaylı motor yağı, yağ/hava/polen/yakıt filtreleri değişimi ve 24 nokta güvenlik kontrolü.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">💻</div>
+          <h3>Bilgisayarlı Diagnostik</h3>
+          <p>Motor arıza lambası, DPF, enjektör ve sensör sorunlarının son teknoloji cihazlarla nokta atışı tespiti.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🛞</div>
+          <h3>Fren & Ön Takım</h3>
+          <p>Disk, balata, amortisör, salıncak ve rot başı değişimleri. Sessiz ve güvenli sürüş garantisi.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">⚙️</div>
+          <h3>Triger & Ağır Bakım</h3>
+          <p>Triger kayışı/zinciri, devirdaim, baskı balata ve şanzıman yağı değişiminde 1 yıl işçilik garantisi.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">❄️</div>
+          <h3>Klima & Oto Elektrik</h3>
+          <p>Klima gaz dolumu, kaçak testi, akü ölçümü, marş ve şarj dinamosu bakım/onarımı.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🚑</div>
+          <h3>Acil Yol Yardım</h3>
+          <p>Yolda kalan araçlar için hızlı akü takviye, yerinde ilk müdahale ve anlaşmalı çekici yönlendirmesi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="yorumlar" style="background: rgba(255,255,255,0.015); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <h2>Google Müşteri Yorumları (4.9 ★)</h2>
+        <p>Bizi tercih eden sürücülerin gerçek deneyimleri.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Başka yerlerin 15 bin TL masraf çıkardığı arızayı 20 dakikada sensörden bulup uygun fiyata çözdüler. Dürüst esnaf arayanlara kesinlikle tavsiye."</p>
+          <div class="review-author">Murat K. <span>• Google Yerel Rehber</span></div>
+        </div>
+        <div class="card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Randevulu gittim, 1 saatte periyodik bakımım bitti. Çıkan eski parçaları tek tek gösterdiler, tertemiz ve şeffaf çalışıyorlar."</p>
+          <div class="review-author">Selin A. <span>• 2 hafta önce</span></div>
+        </div>
+        <div class="card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Fren balata ve disk değişimi yaptırdım. İşlem öncesi ne fiyat verdilerse kuruşu kuruşuna onu aldılar. Eline sağlık ustam."</p>
+          <div class="review-author">Hakan Y. <span>• 1 ay önce</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim">
+    <div class="container contact-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:16px;">
+          <h2>Bize Ulaşın</h2>
+          <p>Pazartesi – Cumartesi: 08:30 – 19:00</p>
+        </div>
+        <ul class="info-list">
+          <li>📍 <div><strong>Adres:</strong> Küçük Sanayi Sitesi 4. Blok No: 18 (İşletmenin gerçek adresi ve Google Harita linki buraya bağlanır)</div></li>
+          <li>📞 <div><strong>Telefon / WhatsApp:</strong> 0555 000 00 00</div></li>
+          <li>💳 <div><strong>Ödeme:</strong> Nakit & Tüm Kredi Kartları Geçerlidir</div></li>
+        </ul>
+      </div>
+      <div class="map-mock">
+        <div style="font-size:38px; margin-bottom:10px;">🗺️</div>
+        <h3 style="margin-bottom:6px;">Google Haritalar Canlı Konum</h3>
+        <p style="color:var(--muted); font-size:14px; max-width:320px; margin-bottom:16px;">
+          Gerçek teslimde işletmenin canlı Google Maps haritası buraya gömülür ve tek tıkla "Yol Tarifi Al" butonu açılır.
+        </p>
+        <a href="#randevu" class="btn btn-primary">📍 Yol Tarifi Al (Örnek)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 Demir Oto Özel Servis • Tüm Hakları Saklıdır.</div>
+  </footer>
+
+  <a href="#randevu" class="floating-wa">💬 WhatsApp Fiyat Al</a>
+
+  <script>
+    const estimates = {
+      "Periyodik Yağ & Filtre Bakımı": "⏱ Ortalama süre: <strong>45 – 60 dk</strong> • Ücretsiz 24 nokta kontrol dahildir.",
+      "Fren Balata & Disk Değişimi": "⏱ Ortalama süre: <strong>45 dk</strong> • Test sürüşü ve kaliper temizliği dahildir.",
+      "Bilgisayarlı Arıza Tespiti (Diagnostik)": "⏱ Ortalama süre: <strong>20 – 30 dk</strong> • Detaylı arıza raporu verilir.",
+      "Triger Seti & Ağır Bakım": "⏱ Ortalama süre: <strong>3 – 4 saat</strong> • 1 yıl işçilik garantisi dahildir.",
+      "Akü / Klima / Elektrik Bakımı": "⏱ Ortalama süre: <strong>30 – 45 dk</strong> • Ücretsiz akü & şarj ölçümü yapılır."
+    };
+    function updateEstimate() {
+      const val = document.getElementById('serviceType').value;
+      document.getElementById('estimateBox').innerHTML = estimates[val];
+    }
+    function sendWhatsApp() {
+      const car = document.getElementById('carModel').value.trim() || "Belirtilmedi";
+      const srv = document.getElementById('serviceType').value;
+      const day = document.getElementById('daySelect').value;
+      const msg = `Merhaba, web sitenizden yazıyorum.\nAraç: ${car}\nİşlem: ${srv}\nUygun Zaman: ${day}\nFiyat ve randevu bilgisi alabilir miyim?`;
+      alert("DEMO ÖNİZLEME:\nMüşteri bu butona bastığında işletmenin WhatsApp'ına şu hazır mesaj otomatik açılır:\n\n" + msg);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurumsal Web Tasarım Demoları</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0f19; --card:#131a2a; --border:rgba(255,255,255,0.09); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:48px 20px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    .badge { display:inline-block; padding:6px 14px; border-radius:999px; background:rgba(56,189,248,0.12); color:var(--accent); font-size:13px; font-weight:700; margin-bottom:14px; }
+    h1 { font-size:clamp(28px,4vw,42px); font-weight:800; letter-spacing:-0.8px; margin-bottom:10px; }
+    .lead { color:var(--muted); font-size:16px; max-width:600px; margin-bottom:36px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:20px; }
+    .card {
+      background:var(--card); border:1px solid var(--border); border-radius:18px; padding:24px;
+      text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:10px;
+      transition:transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform:translateY(-4px); border-color:rgba(56,189,248,0.45); }
+    .tag { font-size:12px; font-weight:700; color:#fbbf24; text-transform:uppercase; letter-spacing:0.6px; }
+    .card h2 { font-size:20px; font-weight:800; }
+    .card p { font-size:14px; color:var(--muted); line-height:1.55; flex:1; }
+    .cta { margin-top:8px; font-size:14px; font-weight:700; color:var(--accent); }
+    footer { margin-top:56px; color:var(--muted); font-size:13px; text-align:center; border-top:1px solid var(--border); padding-top:24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Canlı Önizleme Portföyü</div>
+    <h1>İşletmeler İçin Modern Web Sitesi Demoları</h1>
+    <p class="lead">Mobil uyumlu, yüksek hızlı, WhatsApp randevu ve Google Harita entegrasyonlu kurumsal web sitesi örnekleri.</p>
+
+    <div class="grid">
+      <a class="card" href="./demir-oto/">
+        <span class="tag">Oto Servis & Bakım</span>
+        <h2>Demir Oto Özel Servis</h2>
+        <p>Etkileşimli bakım/randevu fiyat formu, tek tıkla WhatsApp & telefon bağlantısı, hizmet kartları ve Google yorum vitrini.</p>
+        <span class="cta">Canlı Siteyi Aç →</span>
+      </a>
+    </div>
+
+    <footer>Modern, hızlı ve mobil uyumlu kurumsal web çözümleri.</footer>
+  </div>
+</body>
+</html>
