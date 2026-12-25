@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ceylan Motor (Arora Bayi) & Ceylan Telekom | Kuyucak / Aydın</title>
-  <meta name="description" content="Kuyucak Ceylan Motor Arora Fabrika Satış Mağazası ve Ceylan Telekom. Sıfır ve 2. el motosiklet, elektrikli 3 teker bisiklet, Volta, APEC, yetkili servis, Turkcell ve Vodafone." />
+  <meta name="description" content="Kuyucak Ceylan Motor Arora Fabrika Satış Mağazası ve Ceylan Telekom. Sıfır Arora motosiklet, Cappuccino, MT125, GS 525, Rüzgar elektrikli 3 teker bisiklet, yetkili servis, Turkcell ve Vodafone." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -71,8 +71,8 @@
     .hero {
       padding: 62px 0 56px;
       background:
-        linear-gradient(105deg, rgba(9, 11, 16, 0.94) 38%, rgba(9, 11, 16, 0.78) 100%),
-        url('./images/hero_motor.jpg') center/cover no-repeat;
+        radial-gradient(640px 350px at 84% 12%, rgba(239, 68, 68, 0.16), transparent 70%),
+        radial-gradient(500px 300px at 12% 85%, rgba(34, 211, 238, 0.10), transparent 70%);
     }
     .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 38px; align-items: center; }
     .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
@@ -147,19 +147,31 @@
       padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #e2e8f0;
     }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
       transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column;
     }
     .card:hover { transform: translateY(-4px); border-color: rgba(239, 68, 68, 0.45); }
-    .card-img {
-      width: 100%; height: 210px; object-fit: cover; display: block;
+    .card-stage {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      height: 195px; padding: 14px; display: flex; align-items: center; justify-content: center;
       border-bottom: 1px solid var(--border);
     }
-    .card-body { padding: 20px; }
-    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 7px; }
-    .card p { font-size: 13.8px; color: var(--muted); }
+    .card-img {
+      max-width: 100%; max-height: 100%; object-fit: contain; display: block;
+    }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .model-tag {
+      font-size: 11px; font-weight: 800; color: #fca5a5; text-transform: uppercase;
+      letter-spacing: 0.6px; margin-bottom: 4px;
+    }
+    .card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 6px; }
+    .card p { font-size: 13.2px; color: var(--muted); flex: 1; }
+    .model-cta {
+      display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700;
+      color: var(--red); text-decoration: none;
+    }
     .photo-note {
       margin-top: 16px; font-size: 12.5px; color: var(--muted); text-align: center;
     }
@@ -199,7 +211,7 @@
     .mobile-bar a { flex: 1; padding: 12px 10px; font-size: 14px; }
 
     @media (max-width: 900px) {
-      .hero-grid, .dual-grid, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid, .dual-grid, .grid-4, .contact-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .floating-wa { display: none; }
       .mobile-bar { display: flex; }
@@ -241,7 +253,7 @@
         </div>
         <h1>Kuyucak'ta <span>Motosiklet, Elektrikli 3 Teker</span> ve İletişimin Adresi</h1>
         <p class="hero-desc">
-          Arora, Volta ve APEC sıfır/2. el motosiklet modelleri, adrese teslim elektrikli 3 teker bisikletler, yetkili servis güvencesi ve Ceylan Telekom iletişim şubemizle Kuyucak ve Nazilli çevresindeyiz.
+          Arora Fabrika Satış Mağazası güvencesiyle sıfır Arora scooter, touring ve naked motosikletler, adrese teslim Arora elektrikli 3 teker bisikletler, yetkili servis desteği ve Ceylan Telekom şubemizle Kuyucak ve Nazilli çevresindeyiz.
         </p>
         <div class="hero-cta">
           <a href="#fiyat" class="btn btn-wa">💬 WhatsApp'tan Güncel Fiyat Al</a>
@@ -260,10 +272,10 @@
         <div class="field">
           <label>Hangi Ürün / Hizmet?</label>
           <select id="itemPick">
-            <option value="Arora Sıfır Motosiklet / Scooter">🏍️ Arora Sıfır Motosiklet / Scooter</option>
-            <option value="Elektrikli 3 Teker Bisiklet (Adrese Teslim)">⚡ Elektrikli 3 Teker Bisiklet (Adrese Teslim)</option>
-            <option value="Volta / APEC Elektrikli Motor">🔋 Volta / APEC Elektrikli Motor</option>
-            <option value="2. El Motosiklet Alım / Satım / Takas">🔄 2. El Motosiklet Alım / Satım / Takas</option>
+            <option value="Arora Cappuccino 50 / Pro 125 Scooter">🏍️ Arora Cappuccino 50 / Pro 125 Scooter</option>
+            <option value="Arora Rüzgar New / Elektrikli 3 Teker (Adrese Teslim)">⚡ Arora Rüzgar New / Elektrikli 3 Teker</option>
+            <option value="Arora MT 125 / Naked & Spor Serisi">🔥 Arora MT 125 / Naked &amp; Spor Serisi</option>
+            <option value="Arora GS 525 / Touring Serisi">🧭 Arora GS 525 / Touring Serisi</option>
             <option value="Arora Yetkili Servis / Bakım / Yedek Parça">🔧 Arora Yetkili Servis / Bakım / Yedek Parça</option>
             <option value="Ceylan Telekom (Cep Telefonu / Hat / Aksesuar)">📱 Ceylan Telekom (Telefon / Hat / Aksesuar)</option>
           </select>
@@ -299,14 +311,14 @@
       </div>
       <div class="dual-grid">
         <div class="biz-card motor">
-          <span class="biz-tag">ŞUBE 1 • MOTOSİKLET &amp; ELEKTRİKLİ ARAÇLAR</span>
-          <h3>Ceylan Motor (Arora Fabrika Satış)</h3>
-          <p>Sıfır Arora, Volta ve APEC modelleri, konforlu elektrikli 3 teker bisikletler, güvenilir 2. el alım-satım ve satış sonrası yetkili servis desteği.</p>
+          <span class="biz-tag">ŞUBE 1 • ARORA FABRİKA SATIŞ MAĞAZASI</span>
+          <h3>Ceylan Motor (Arora Yetkili Bayi)</h3>
+          <p>Sıfır Arora scooter, touring, naked ve elektrikli 3 teker modelleri, güvenilir 2. el takas seçenekleri ve satış sonrası Arora yetkili servis desteği.</p>
           <div class="chips">
             <span class="chip">Arora Fabrika Satış</span>
-            <span class="chip">Elektrikli 3 Teker</span>
-            <span class="chip">Volta &amp; APEC</span>
-            <span class="chip">2. El Alım-Satım</span>
+            <span class="chip">Arora Elektrikli 3 Teker</span>
+            <span class="chip">Cappuccino &amp; Safari</span>
+            <span class="chip">GS 525 &amp; MT 125</span>
             <span class="chip">Yetkili Servis</span>
           </div>
         </div>
@@ -330,34 +342,57 @@
   <section id="modeller">
     <div class="container">
       <div class="sec-head">
-        <div class="eyebrow">Öne Çıkan Ürün &amp; Hizmetler</div>
-        <h2>Showroom'da Neler Var?</h2>
-        <p>Stoktaki sıfır ve 2. el modelleri görmek için mağazamıza uğrayabilir veya WhatsApp'tan anlık fotoğraf isteyebilirsiniz.</p>
+        <div class="eyebrow">Arora Yetkili Bayi Vitrini</div>
+        <h2>Öne Çıkan Arora Modelleri</h2>
+        <p>Kuyucak Arora Fabrika Satış Mağazamızda stoktaki tüm sıfır Arora modellerini inceleyebilir, WhatsApp'tan anlık fiyat ve taksit sorabilirsiniz.</p>
       </div>
-      <div class="grid-3">
+      <div class="grid-4">
         <div class="card">
-          <img class="card-img" src="./images/scooter_red.jpg" alt="Klasik ve Şehir İçi Scooter Modelleri" loading="lazy" />
+          <div class="card-stage">
+            <img class="card-img" src="./images/arora_cappuccino.webp" alt="Arora Cappuccino Pro 125" loading="lazy" />
+          </div>
           <div class="card-body">
-            <h3>Arora Klasik &amp; Şehir İçi Scooter</h3>
-            <p>50 cc B ehliyet uyumlu şık şehir içi scooter modellerinden günlük ekonomik modellere geniş Arora ürün yelpazesi.</p>
+            <span class="model-tag">ARORA SCOOTER</span>
+            <h3>Arora Cappuccino 50 / Pro 125</h3>
+            <p>Klasik tasarım, B ehliyet uyumlu 50 cc ve güçlü 125 cc seçenekleri, LED farlar ve konforlu şehir içi sürüş.</p>
+            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
           </div>
         </div>
         <div class="card">
-          <img class="card-img" src="./images/scooter_white.jpg" alt="Maxi Scooter ve Elektrikli Modeller" loading="lazy" />
+          <div class="card-stage">
+            <img class="card-img" src="./images/arora_ruzgar_3teker.webp" alt="Arora Rüzgar New 3 Teker Elektrikli" loading="lazy" />
+          </div>
           <div class="card-body">
-            <h3>Maxi Scooter &amp; Elektrikli 3 Teker</h3>
-            <p>Düşük yakıt gideri, kolay sürüş ve adrese teslim avantajıyla 125 cc scooter, Volta/APEC ve elektrikli 3 teker modelleri.</p>
+            <span class="model-tag">ARORA 3 TEKER ELEKTRİKLİ</span>
+            <h3>Arora Rüzgar New</h3>
+            <p>Dengeli 3 tekerlekli yapı, geniş sepet, düşük enerji tüketimi ve Kuyucak çevresi adrese teslim avantajı.</p>
+            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
           </div>
         </div>
         <div class="card">
-          <img class="card-img" src="./images/hero_motor.jpg" alt="Touring Motosiklet ve Yetkili Servis" loading="lazy" />
+          <div class="card-stage">
+            <img class="card-img" src="./images/arora_mt125.webp" alt="Arora MT 125" loading="lazy" />
+          </div>
           <div class="card-body">
-            <h3>Touring, 2. El &amp; Yetkili Servis</h3>
-            <p>Sıfır ve temiz 2. el motosiklet seçenekleri, periyodik bakım, garanti işlemleri ve orijinal yedek parça desteği tek noktada.</p>
+            <span class="model-tag">ARORA NAKED / SPOR</span>
+            <h3>Arora MT 125</h3>
+            <p>Keskin hatlar, güçlü 125 cc motor, disk fren güvenliği ve modern dijital gösterge paneli.</p>
+            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-stage">
+            <img class="card-img" src="./images/arora_touring.webp" alt="Arora GS 525 Touring" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="model-tag">ARORA TOURING</span>
+            <h3>Arora GS 525</h3>
+            <p>Uzun yol ve macera için 3'lü alüminyum çanta, yüksek tork, ABS fren ve konforlu touring sürüşü.</p>
+            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
           </div>
         </div>
       </div>
-      <p class="photo-note">* Önizleme demosu için temsili motosiklet görselleri kullanılmıştır. Onay sonrası mağazanızdaki gerçek Arora, Volta ve APEC stok fotoğrafları yerleştirilir.</p>
+      <p class="photo-note">* Tüm görseller resmi Arora modelleridir. Onay sonrası mağazanızdaki güncel stok ve kampanyalı modeller eklenir.</p>
     </div>
   </section>
 
