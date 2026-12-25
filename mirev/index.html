@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MİREV Beyaz Eşya & Mobilya | Nazilli Showroom & Çeyiz Paketleri</title>
+  <meta name="description" content="MİREV Nazilli Beyaz Eşya ve Mobilya Mağazaları. Siemens & Bosch beyaz eşya, ankastre setler, modern koltuk, yatak ve yemek odası takımları, avantajlı çeyiz paketleri." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b131d;
+      --surface: #121e2d;
+      --surface-2: #19293d;
+      --teal: #2dd4bf;
+      --gold: #d4a359;
+      --gold-bright: #e9bf7d;
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #9eb0c4;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 66px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    .top-strip {
+      background: #080e16; border-bottom: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); padding: 8px 0;
+    }
+    .top-strip-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .top-strip strong { color: var(--gold-bright); }
+
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 19, 29, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-bright), #9a6b2f);
+      color: #0b131d; font-weight: 800; font-size: 19px; display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(212, 163, 89, 0.28);
+    }
+    .brand-text strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: 0.4px; line-height: 1.1; }
+    .brand-text span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; font-family: inherit;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #0b131d; }
+    .btn-gold:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-wa { background: var(--green); color: #052e16; }
+    .btn-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+    .btn-outline:hover { background: rgba(255,255,255,0.06); }
+
+    /* Hero */
+    .hero {
+      padding: 62px 0 56px;
+      background:
+        radial-gradient(640px 360px at 82% 15%, rgba(45, 212, 191, 0.13), transparent 70%),
+        radial-gradient(560px 320px at 15% 85%, rgba(212, 163, 89, 0.15), transparent 70%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 38px; align-items: center; }
+    .store-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .pill-teal { background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(45, 212, 191, 0.35); color: var(--teal); }
+    .pill-gold { background: rgba(212, 163, 89, 0.14); border: 1px solid rgba(212, 163, 89, 0.4); color: var(--gold-bright); }
+
+    h1 {
+      font-size: clamp(30px, 4.3vw, 48px); line-height: 1.12; font-weight: 800;
+      letter-spacing: -1px; margin-bottom: 16px;
+    }
+    h1 span { color: var(--gold-bright); }
+    .hero-desc { color: var(--muted); font-size: 16px; margin-bottom: 26px; max-width: 550px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .stat strong { display: block; font-size: 20px; font-weight: 800; }
+    .stat span { font-size: 12.5px; color: var(--muted); }
+
+    /* Quote Card */
+    .quote-card {
+      background: var(--surface); border: 1px solid rgba(212, 163, 89, 0.3);
+      border-radius: 22px; padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .quote-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .quote-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block; font-size: 11.5px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 14px; font-family: inherit;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--gold); }
+    .promo-note {
+      background: rgba(212, 163, 89, 0.10); border: 1px dashed rgba(212, 163, 89, 0.4);
+      border-radius: 10px; padding: 10px 13px; margin: 14px 0 16px;
+      font-size: 12.5px; color: #fde68a;
+    }
+
+    /* Sections */
+    section { padding: 60px 0; }
+    .alt-bg { background: rgba(255,255,255,0.015); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 32px; }
+    .eyebrow { font-size: 12px; font-weight: 800; color: var(--gold-bright); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .sec-head h2 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; letter-spacing: -0.6px; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 660px; }
+
+    /* Dual Store Split Banner */
+    .dual-stores { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 24px; }
+    .store-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+      position: relative; overflow: hidden;
+    }
+    .store-box.appliance { border-top: 4px solid var(--teal); }
+    .store-box.furniture { border-top: 4px solid var(--gold); }
+    .store-tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; display: block; }
+    .store-box.appliance .store-tag { color: var(--teal); }
+    .store-box.furniture .store-tag { color: var(--gold-bright); }
+    .store-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+    .store-box p { font-size: 14.5px; color: var(--muted); margin-bottom: 16px; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #e2e8f0;
+    }
+
+    /* Wedding / Full Home Bundle Banner */
+    .bundle-banner {
+      background: linear-gradient(135deg, rgba(212, 163, 89, 0.16), rgba(45, 212, 191, 0.10));
+      border: 1px solid rgba(212, 163, 89, 0.35);
+      border-radius: 20px; padding: 28px 30px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .bundle-banner h3 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .bundle-banner p { color: #cbd5e1; font-size: 14.5px; max-width: 620px; }
+
+    /* Categories */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(212, 163, 89, 0.45); }
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(212, 163, 89, 0.12); border: 1px solid rgba(212, 163, 89, 0.25);
+      display: grid; place-items: center; font-size: 21px; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 7px; }
+    .card p { font-size: 13.8px; color: var(--muted); }
+
+    /* Contact & Map */
+    .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: stretch; }
+    .info-cards { display: grid; gap: 12px; }
+    .info-row {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: 14px;
+    }
+    .info-row strong { display: block; font-size: 12.5px; color: var(--gold-bright); margin-bottom: 2px; }
+    .info-row a { color: var(--text); text-decoration: none; font-weight: 700; }
+    .map-box {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+      min-height: 320px; background: var(--surface); display: flex; flex-direction: column;
+    }
+    .map-box iframe { width: 100%; flex: 1; min-height: 270px; border: 0; }
+    .map-footer {
+      padding: 12px 16px; background: var(--surface-2);
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0 18px; text-align: center; color: var(--muted); font-size: 13px; }
+
+    .floating-wa {
+      position: fixed; right: 22px; bottom: 22px; z-index: 55;
+      background: var(--green); color: #052e16; font-weight: 800;
+      padding: 13px 20px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.35); display: inline-flex; align-items: center; gap: 8px; font-size: 14px;
+    }
+    .mobile-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(11, 19, 29, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 14px; display: none; gap: 10px;
+    }
+    .mobile-bar a { flex: 1; padding: 12px 10px; font-size: 14px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .dual-stores, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .floating-wa { display: none; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>🏠 <strong>MİREV Nazilli</strong> — Beyaz Eşya &amp; Mobilya Mağazaları</span>
+      <span>📍 Altıntaş Mah., Türkocağı Cd. No:5 • 📞 <strong>0256 312 11 99</strong></span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">M</div>
+        <div class="brand-text">
+          <strong>MİREV</strong>
+          <span>Beyaz Eşya &amp; Mobilya • Nazilli</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#magazalarimiz">İki Mağazamız</a>
+        <a href="#kategoriler">Ürün Grupları</a>
+        <a href="#ceyiz">Çeyiz Paketleri</a>
+        <a href="#iletisim">Adres &amp; Harita</a>
+        <a href="tel:+902563121199" class="btn btn-gold">📞 0256 312 11 99</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="store-pills">
+          <span class="pill pill-teal">⚡ Beyaz Eşya &amp; Ankastre Showroom</span>
+          <span class="pill pill-gold">🛋️ Mobilya &amp; Yaşam Alanları Showroom</span>
+        </div>
+        <h1>Evinizin <span>Beyaz Eşyası da Mobilyası da</span> Tek Güvenceyle MİREV'de</h1>
+        <p class="hero-desc">
+          Nazilli'de hem <strong>Siemens &amp; Bosch Beyaz Eşya</strong> hem de şık <strong>Mobilya Mağazalarımızla</strong> yeni ev kuranlara ve evini yenileyenlere özel kampanyalar, aynı gün teslimat ve avantajlı taksit seçenekleri.
+        </p>
+        <div class="hero-cta">
+          <a href="#teklif" class="btn btn-gold">✨ Hızlı Fiyat &amp; Taksit Sor</a>
+          <a href="tel:+902563121199" class="btn btn-outline">📞 Mağazayı Ara: 0256 312 11 99</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>2 Mağaza</strong><span>Beyaz Eşya + Mobilya</span></div>
+          <div class="stat"><strong>Aynı Gün</strong><span>Nazilli İçi Hızlı Teslimat</span></div>
+          <div class="stat"><strong>Taksitli</strong><span>Kredi Kartı &amp; Çeyiz Fırsatı</span></div>
+        </div>
+      </div>
+
+      <div class="quote-card" id="teklif">
+        <h3>Hızlı Ürün &amp; Çeyiz Teklifi</h3>
+        <p class="sub">İlgilendiğiniz grubu seçin, mağaza danışmanımız güncel kampanya fiyatını iletsin.</p>
+        <div class="field">
+          <label>Hangi Mağazamız / Kategori?</label>
+          <select id="catPick">
+            <option value="Komple Çeyiz Paketi (Beyaz Eşya + Mobilya)">💍 Komple Çeyiz Paketi (Beyaz Eşya + Mobilya)</option>
+            <option value="Beyaz Eşya (Buzdolabı / Çamaşır / Kurutma / Bulaşık)">⚡ Beyaz Eşya (Siemens / Bosch)</option>
+            <option value="Ankastre Set (Fırın + Ocak + Davlumbaz)">🔥 Ankastre Set &amp; Mutfak</option>
+            <option value="Mobilya — Koltuk & Oturma Grubu">🛋️ Mobilya — Koltuk &amp; Oturma Grubu</option>
+            <option value="Mobilya — Yatak Odası / Yemek Odası / Genç Odası">🛏️ Mobilya — Yatak / Yemek / Genç Odası</option>
+            <option value="Televizyon & Küçük Ev Aletleri">📺 Televizyon &amp; Küçük Ev Aletleri</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ödeme Tercihiniz</label>
+          <select id="payPick">
+            <option>Kredi Kartına Taksit Seçenekleri</option>
+            <option>Nakit / Peşin Özel İndirim</option>
+            <option>Düğün / Çeyiz Paketi Ön Görüşmesi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Aradığınız Model veya Not (İsteğe Bağlı)</label>
+          <input type="text" id="prodNote" placeholder="Örn: 9 kg kurutma makinesi veya köşe koltuk takımı" />
+        </div>
+        <div class="promo-note">
+          🎁 <strong>Çifte Mağaza Avantajı:</strong> Beyaz eşya ve mobilyayı birlikte alanlara özel showroom paketi!
+        </div>
+        <button class="btn btn-wa" style="width:100%" onclick="askPrice()">
+          💬 WhatsApp'tan Güncel Fiyat İste
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="magazalarimiz" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">İki Uzman Mağaza • Tek Marka Güvencesi</div>
+        <h2>MİREV Showroom Dünyası</h2>
+        <p>Hem teknolojide dünya lideri beyaz eşyaları hem de evinize sıcaklık katan modern mobilyaları yerinde görün, dokunarak seçin.</p>
+      </div>
+
+      <div class="dual-stores">
+        <div class="store-box appliance">
+          <span class="store-tag">MAĞAZA 1 • BEYAZ EŞYA &amp; TEKNOLOJİ</span>
+          <h3>MİREV Beyaz Eşya Showroom</h3>
+          <p>Siemens &amp; Bosch güvencesiyle yüksek enerji tasarruflu, uzun ömürlü beyaz eşya, ankastre ve televizyon çözümleri. Nazilli içi hızlı adrese teslimat.</p>
+          <div class="chip-list">
+            <span class="chip">Buzdolabı &amp; Derin Dondurucu</span>
+            <span class="chip">Çamaşır &amp; Kurutma</span>
+            <span class="chip">Bulaşık Makinesi</span>
+            <span class="chip">Ankastre 3'lü Set</span>
+            <span class="chip">Smart TV &amp; Küçük Ev Aletleri</span>
+          </div>
+        </div>
+
+        <div class="store-box furniture">
+          <span class="store-tag">MAĞAZA 2 • MOBİLYA &amp; DEKORASYON</span>
+          <h3>MİREV Mobilya Showroom</h3>
+          <p>Modern çizgiler, kolay silinebilir kaliteli kumaşlar ve ergonomik tasarımlarla salonunuzdan yatak odanıza eksiksiz yaşam alanları. Profesyonel nakliye ve kurulum.</p>
+          <div class="chip-list">
+            <span class="chip">Koltuk &amp; Köşe Takımları</span>
+            <span class="chip">Yatak Odası Takımları</span>
+            <span class="chip">Yemek Odası &amp; Masa</span>
+            <span class="chip">TV Ünitesi &amp; Sehpa</span>
+            <span class="chip">Genç Odası &amp; Yatak/Baza</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bundle-banner" id="ceyiz">
+        <div>
+          <h3>💍 Düğün &amp; Ev Yenileme Çeyiz Paketleri</h3>
+          <p>Beyaz eşyanızı bir yerden, mobilyanızı başka yerden aramayın. İki mağazamızın gücünü birleştirerek komple ev paketinize özel indirim ve teslimat planlaması yapıyoruz.</p>
+        </div>
+        <a href="#teklif" class="btn btn-gold">✨ Çeyiz Paketi Teklifi Al</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kategoriler">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Neden MİREV Nazilli?</div>
+        <h2>Alışverişte Güven, Hız ve Satış Sonrası Destek</h2>
+        <p>Sadece satış anında değil, teslimat ve kurulum sonrasında da Nazilli'de her zaman ulaşabileceğiniz köklü mağaza güvencesi.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">🚚</div>
+          <h3>Aynı Gün &amp; Planlı Teslimat</h3>
+          <p>Stoktan hızlı teslimat ve düğün/taşınma tarihinize göre planlı sevkiyat ile ürünlerinizi tam zamanında ulaştırıyoruz.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">💳</div>
+          <h3>Esnek Ödeme Seçenekleri</h3>
+          <p>Tüm kredi kartlarına uygun taksit imkanları ve peşin alımlarda mağazaya özel avantajlı fiyat desteği.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🛠️</div>
+          <h3>Yetkili Servis &amp; Kurulum</h3>
+          <p>Tüm beyaz eşya ürünlerimiz resmi yetkili servis garantili, mobilya takımlarımız ise uzman ekibimizle yerinde kurulumludur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Mağazalarımıza Bekleriz</div>
+        <h2>İletişim &amp; Konum</h2>
+        <p>Pazartesi – Cumartesi: 09:00 – 20:00 arası showroomlarımızı ziyaret edip bir kahvemizi içebilirsiniz.</p>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="info-cards">
+            <div class="info-row">
+              <span style="font-size:20px;">⚡</span>
+              <div><strong>MİREV Beyaz Eşya Mağazası</strong>Altıntaş Mah., Türkocağı Cd. No:5, 09800 Nazilli / Aydın</div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">🛋️</span>
+              <div><strong>MİREV Mobilya Showroom</strong>Nazilli / Aydın (Onay sonrası ikinci mağazanın tam adresi ve harita pini eklenir)</div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">📞</span>
+              <div><strong>Mağaza Telefonu</strong><a href="tel:+902563121199">0256 312 11 99</a></div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">🕒</span>
+              <div><strong>Çalışma Saatleri</strong>Pazartesi – Cumartesi: 09:00 – 20:00 (Pazar Kapalı)</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <a href="tel:+902563121199" class="btn btn-gold" style="flex:1;">📞 Hemen Ara</a>
+            <a href="#teklif" class="btn btn-wa" style="flex:1;">💬 Fiyat Sor</a>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            title="MİREV Nazilli Harita"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=M%C4%B0REV+S%C4%B0EMENS+Alt%C4%B1nta%C5%9F+T%C3%BCrkoca%C4%9F%C4%B1+Nazilli+Ayd%C4%B1n&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+          <div class="map-footer">
+            <span style="color:var(--muted);">Altıntaş, Türkocağı Cd. No:5 • Nazilli</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=M%C4%B0REV+S%C4%B0EMENS+Nazilli+Ayd%C4%B1n" target="_blank" rel="noopener" class="btn btn-gold" style="padding:8px 14px; font-size:13px;">📍 Yol Tarifi Al</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 MİREV Beyaz Eşya &amp; Mobilya • Nazilli / Aydın • Tüm Hakları Saklıdır.</div>
+  </footer>
+
+  <a href="#teklif" class="floating-wa">💬 WhatsApp Fiyat Sor</a>
+
+  <div class="mobile-bar">
+    <a href="tel:+902563121199" class="btn btn-gold">📞 Mağazayı Ara</a>
+    <a href="#teklif" class="btn btn-wa">💬 Fiyat Sor</a>
+  </div>
+
+  <script>
+    function askPrice() {
+      const cat = document.getElementById('catPick').value;
+      const pay = document.getElementById('payPick').value;
+      const note = document.getElementById('prodNote').value.trim();
+      let msg = `Merhaba MİREV, web sitenizden yazıyorum.\nİlgilendiğim Kategori: ${cat}\nÖdeme Tercihi: ${pay}`;
+      if (note) msg += `\nModel / Not: ${note}`;
+      msg += `\nGüncel fiyat ve kampanya bilgisi alabilir miyim?`;
+      alert("DEMO ÖNİZLEME:\nOnay sonrası mağazanın resmi WhatsApp numarası bağlandığında müşterinin telefonunda şu hazır mesaj otomatik açılır:\n\n" + msg);
+    }
+  </script>
+</body>
+</html>

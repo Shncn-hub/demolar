@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cevher Alüminyum Doğrama Sistemleri | Winhouse PVC & Cam Balkon — Nazilli</title>
+  <meta name="description" content="Cevher Alüminyum Doğrama Sistemleri (Özcan Bilgin) — Nazilli Yeni Sanayi. Winhouse PVC Bayii, katlanır/giyotin cam balkon, otomatik panjur, kepenk, kış bahçesi ve cephe kaplama." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080d14;
+      --surface: #111827;
+      --surface-2: #182235;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 66px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    .top-strip {
+      background: #0d1522; border-bottom: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); padding: 8px 0;
+    }
+    .top-strip-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .top-strip strong { color: var(--accent); }
+
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 13, 20, 0.90); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #080d14; font-weight: 800; font-size: 18px; display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
+    }
+    .brand-text strong { display: block; font-size: 17px; font-weight: 800; line-height: 1.15; }
+    .brand-text span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; font-family: inherit;
+    }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #080d14; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-wa { background: var(--green); color: #052e16; }
+    .btn-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+    .btn-outline:hover { background: rgba(255,255,255,0.06); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      background:
+        radial-gradient(640px 340px at 85% 12%, rgba(56, 189, 248, 0.16), transparent 70%),
+        radial-gradient(480px 300px at 10% 85%, rgba(245, 158, 11, 0.10), transparent 70%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 38px; align-items: center; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .pill-blue { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; }
+    .pill-gold { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fcd34d; }
+
+    h1 {
+      font-size: clamp(30px, 4.3vw, 48px); line-height: 1.12; font-weight: 800;
+      letter-spacing: -1px; margin-bottom: 16px;
+    }
+    h1 span { color: var(--accent); }
+    .hero-desc { color: var(--muted); font-size: 16px; margin-bottom: 26px; max-width: 550px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .stat strong { display: block; font-size: 21px; font-weight: 800; }
+    .stat span { font-size: 12.5px; color: var(--muted); }
+
+    /* Quote Card */
+    .quote-card {
+      background: var(--surface); border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px; padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .quote-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .quote-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block; font-size: 11.5px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 14px; font-family: inherit;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+    .tip-box {
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px; padding: 10px 13px; margin: 14px 0 16px;
+      font-size: 12.5px; color: #bae6fd;
+    }
+
+    /* Sections */
+    section { padding: 60px 0; }
+    .alt-bg { background: rgba(255,255,255,0.015); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 32px; }
+    .eyebrow { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .sec-head h2 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; letter-spacing: -0.6px; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 640px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.4); }
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.22);
+      display: grid; place-items: center; font-size: 20px; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 7px; }
+    .card p { font-size: 13.8px; color: var(--muted); }
+    .card-link {
+      display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700;
+      color: var(--accent); text-decoration: none;
+    }
+
+    /* Gallery Ready Showcase */
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .gal-slot {
+      background: linear-gradient(145deg, #131e31, #0d1522);
+      border: 1px dashed rgba(56, 189, 248, 0.3); border-radius: 14px;
+      padding: 26px 16px; text-align: center;
+    }
+    .gal-slot span { font-size: 28px; display: block; margin-bottom: 8px; }
+    .gal-slot strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .gal-slot small { font-size: 12px; color: var(--muted); }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: stretch; }
+    .info-cards { display: grid; gap: 12px; }
+    .info-row {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: 14px;
+    }
+    .info-row strong { display: block; font-size: 12.5px; color: var(--accent); margin-bottom: 2px; }
+    .info-row a { color: var(--text); text-decoration: none; font-weight: 700; }
+    .map-box {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+      min-height: 320px; background: var(--surface); display: flex; flex-direction: column;
+    }
+    .map-box iframe { width: 100%; flex: 1; min-height: 270px; border: 0; }
+    .map-footer {
+      padding: 12px 16px; background: var(--surface-2);
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0 18px; text-align: center; color: var(--muted); font-size: 13px; }
+
+    .floating-wa {
+      position: fixed; right: 22px; bottom: 22px; z-index: 55;
+      background: var(--green); color: #052e16; font-weight: 800;
+      padding: 13px 20px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.35); display: inline-flex; align-items: center; gap: 8px; font-size: 14px;
+    }
+    .mobile-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(8, 13, 20, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 14px; display: none; gap: 10px;
+    }
+    .mobile-bar a { flex: 1; padding: 12px 10px; font-size: 14px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .gallery-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .floating-wa { display: none; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>📍 <strong>Yeni Sanayi, 523. Sk. No:15/A</strong> • Nazilli / Aydın</span>
+      <span>📞 Mobil: <strong>0534 408 96 01</strong> • Sabit: <strong>0256 316 01 60</strong></span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">CA</div>
+        <div class="brand-text">
+          <strong>Cevher Alüminyum</strong>
+          <span>Winhouse PVC Bayii • Özcan Bilgin</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#sistemler">Sistemlerimiz</a>
+        <a href="#galeri">Projelerimiz</a>
+        <a href="#iletisim">İletişim & Harita</a>
+        <a href="tel:+905344089601" class="btn btn-primary">📞 0534 408 96 01</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badges">
+          <span class="pill pill-blue">🏢 Nazilli Winhouse PVC Yetkili Bayii</span>
+          <span class="pill pill-gold">★ 5,0 Google Puanı</span>
+        </div>
+        <h1>Modern <span>Alüminyum, Cam Balkon</span> ve PVC Doğrama Sistemleri</h1>
+        <p class="hero-desc">
+          <strong>Özcan Bilgin</strong> güvencesiyle Nazilli ve Aydın genelinde 1. sınıf alüminyum doğrama, katlanır/giyotin cam balkon, Winhouse PVC, otomatik panjur, kepenk ve kış bahçesi imalat &amp; montajı.
+        </p>
+        <div class="hero-cta">
+          <a href="#kesif" class="btn btn-wa">💬 Ücretsiz Keşif &amp; Teklif Al</a>
+          <a href="tel:+905344089601" class="btn btn-outline">📞 Hemen Ara: 0534 408 96 01</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>Ücretsiz</strong><span>Yerinde Ölçü &amp; Keşif</span></div>
+          <div class="stat"><strong>Winhouse</strong><span>Yetkili PVC Bayii</span></div>
+          <div class="stat"><strong>Garantili</strong><span>İmalat &amp; Temiz Montaj</span></div>
+        </div>
+      </div>
+
+      <div class="quote-card" id="kesif">
+        <h3>Hızlı Keşif &amp; Fiyat Formu</h3>
+        <p class="sub">İstediğiniz sistemi seçin, WhatsApp üzerinden Özcan Bey'e anında ulaşın.</p>
+        <div class="field">
+          <label>İstediğiniz Sistem</label>
+          <select id="sysPick">
+            <option value="Katlanır / Sürgülü Cam Balkon">Katlanır / Sürgülü Cam Balkon</option>
+            <option value="Giyotin (Motorlu) Cam Sistemleri">Giyotin (Motorlu) Cam Sistemleri</option>
+            <option value="Winhouse PVC Pencere & Kapı">Winhouse PVC Pencere &amp; Kapı</option>
+            <option value="Otomatik Alüminyum Panjur">Otomatik Alüminyum Panjur</option>
+            <option value="Otomatik İşyeri / Garaj Kepenk">Otomatik İşyeri / Garaj Kepenk</option>
+            <option value="Kış Bahçesi Sistemleri">Kış Bahçesi Sistemleri</option>
+            <option value="Fotoselli Kapı & Cephe Kaplama">Fotoselli Kapı &amp; Cephe Kaplama</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>İlçe / Mahalle</label>
+          <input type="text" id="locInput" placeholder="Örn: Nazilli / Yıldıztepe, Kuyucak, Aydın Merkez" />
+        </div>
+        <div class="field">
+          <label>Tahmini Ölçü veya Not (İsteğe Bağlı)</label>
+          <input type="text" id="sizeInput" placeholder="Örn: 4 metre balkon, antrasit gri profil, 2 pencere" />
+        </div>
+        <div class="tip-box">
+          📐 <strong>Ücretsiz Keşif:</strong> Mesajınız sonrası yerinize gelip net lazer ölçü alıyor ve şeffaf fiyat çıkarıyoruz.
+        </div>
+        <button class="btn btn-wa" style="width:100%" onclick="sendQuote()">
+          💬 WhatsApp'tan Hızlı Teklif İste
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="sistemler">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">İmalat &amp; Montaj Çözümlerimiz</div>
+        <h2>Tüm Doğrama ve Mimari Sistemlerimiz</h2>
+        <p>Konut, villa, kafe, mağaza ve fabrika projeleri için ısı yalıtımlı, uzun ömürlü sistemler.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">🪟</div>
+          <h3>Winhouse PVC &amp; Alüminyum</h3>
+          <p>Yüksek ısı ve ses yalıtımlı Winhouse PVC pencere, kapı, sürme sistemler ve modern alüminyum doğrama imalatı.</p>
+          <a href="#kesif" class="card-link">Teklif Al →</a>
+        </div>
+        <div class="card">
+          <div class="icon-box">🏢</div>
+          <h3>Cam Balkon &amp; Giyotin Cam</h3>
+          <p>8 mm ve 10 mm temperli katlanır, sürgülü ve motorlu giyotin cam sistemleri ile balkonlarınızı 4 mevsim kullanın.</p>
+          <a href="#kesif" class="card-link">Teklif Al →</a>
+        </div>
+        <div class="card">
+          <div class="icon-box">🛡️</div>
+          <h3>Otomatik Panjur Sistemleri</h3>
+          <p>Uzaktan kumandalı, güneş ve hırsızlığa karşı tam koruma sağlayan estetik alüminyum panjur çözümleri.</p>
+          <a href="#kesif" class="card-link">Teklif Al →</a>
+        </div>
+        <div class="card">
+          <div class="icon-box">🚪</div>
+          <h3>Otomatik Kepenk Sistemleri</h3>
+          <p>Mağaza, dükkan ve garajlar için poliüretan dolgulu alüminyum veya galvanizli yüksek güvenlikli kepenkler.</p>
+          <a href="#kesif" class="card-link">Teklif Al →</a>
+        </div>
+        <div class="card">
+          <div class="icon-box">🌿</div>
+          <h3>Kış Bahçesi Sistemleri</h3>
+          <p>Ev, villa ve kafeler için tam yalıtımlı, açılır tavanlı ve cam duvarlı modern kış bahçesi tasarımları.</p>
+          <a href="#kesif" class="card-link">Teklif Al →</a>
+        </div>
+        <div class="card">
+          <div class="icon-box">✨</div>
+          <h3>Fotoselli Kapı &amp; Cephe Kaplama</h3>
+          <p>İşyerleri için sensörlü otomatik kayar kapılar ve binalar için alüminyum kompozit dış cephe kaplama.</p>
+          <a href="#kesif" class="card-link">Teklif Al →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeri" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Gerçek Proje Vitrini</div>
+        <h2>Tamamlanan İşlerimiz</h2>
+        <p>Eski sitedeki "Yapım Aşamasında" sayfası yerine Cevher Alüminyum'un gerçek montaj fotoğrafları burada yüksek çözünürlüklü galeri olarak yer alır.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gal-slot">
+          <span>🪟</span>
+          <strong>Winhouse PVC Projeleri</strong>
+          <small>Gerçek bina &amp; daire montaj kareleri</small>
+        </div>
+        <div class="gal-slot">
+          <span>🏙️</span>
+          <strong>Cam Balkon &amp; Giyotin</strong>
+          <small>Antrasit &amp; füme cam balkon örnekleri</small>
+        </div>
+        <div class="gal-slot">
+          <span>🛡️</span>
+          <strong>Panjur &amp; Kepenk</strong>
+          <small>Otomatik işyeri ve konut uygulamaları</small>
+        </div>
+        <div class="gal-slot">
+          <span>🌿</span>
+          <strong>Kış Bahçesi &amp; Cephe</strong>
+          <small>Özel ölçü villa &amp; ticari projeler</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Atölye &amp; İletişim</div>
+        <h2>Ücretsiz Keşif İçin Bize Ulaşın</h2>
+        <p>Pazartesi – Cumartesi: 08:30 – 18:30 arası atölyemize uğrayabilir veya doğrudan arayabilirsiniz.</p>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="info-cards">
+            <div class="info-row">
+              <span style="font-size:20px;">👤</span>
+              <div><strong>Firma Yetkilisi</strong>Özcan Bilgin — Cevher Alüminyum Doğrama Sistemleri</div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">📱</span>
+              <div><strong>Mobil &amp; WhatsApp</strong><a href="tel:+905344089601">0534 408 96 01</a></div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">☎️</span>
+              <div><strong>Sabit Telefon</strong><a href="tel:+902563160160">0256 316 01 60</a></div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">📍</span>
+              <div><strong>Adres</strong>Yeni Sanayi Mah., 523. Sokak, E-3 Blok, No: 15/A, 09900 Nazilli / Aydın</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <a href="tel:+905344089601" class="btn btn-primary" style="flex:1;">📞 Hemen Ara</a>
+            <a href="https://wa.me/905344089601?text=Merhaba%20%C3%96zcan%20Bey%2C%20al%C3%BCminyum%2Fcam%20balkon%20i%C3%A7in%20ke%C5%9Fif%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa" style="flex:1;">💬 WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            title="Cevher Alüminyum Nazilli Harita"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Cevher+Al%C3%BCminyum+Do%C4%9Frama+Sistemleri+Nazilli+Ayd%C4%B1n&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+          <div class="map-footer">
+            <span style="color:var(--muted);">Yeni Sanayi 523. Sk. • Nazilli</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Cevher+Al%C3%BCminyum+Do%C4%9Frama+Sistemleri+Nazilli+Ayd%C4%B1n" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px; font-size:13px;">📍 Yol Tarifi Al</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 Cevher Alüminyum Doğrama Sistemleri (Özcan Bilgin) • Nazilli / Aydın • Tüm Hakları Saklıdır.</div>
+  </footer>
+
+  <a href="https://wa.me/905344089601?text=Merhaba%20%C3%96zcan%20Bey%2C%20fiyat%20ve%20%C3%BCcretsiz%20ke%C5%9Fif%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="floating-wa">💬 WhatsApp Keşif</a>
+
+  <div class="mobile-bar">
+    <a href="tel:+905344089601" class="btn btn-primary">📞 Hemen Ara</a>
+    <a href="https://wa.me/905344089601?text=Merhaba%20%C3%96zcan%20Bey%2C%20fiyat%20ve%20%C3%BCcretsiz%20ke%C5%9Fif%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+  </div>
+
+  <script>
+    function sendQuote() {
+      const sys = document.getElementById('sysPick').value;
+      const loc = document.getElementById('locInput').value.trim() || "Nazilli";
+      const size = document.getElementById('sizeInput').value.trim();
+      let msg = `Merhaba Özcan Bey, web sitenizden yazıyorum.\nSistem: ${sys}\nKonum: ${loc}`;
+      if (size) msg += `\nÖlçü / Not: ${size}`;
+      msg += `\nÜcretsiz keşif ve fiyat bilgisi alabilir miyim?`;
+      window.open("https://wa.me/905344089601?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
