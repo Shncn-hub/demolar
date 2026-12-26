@@ -90,8 +90,8 @@
     .hero {
       padding: 64px 0 56px;
       background:
-        radial-gradient(640px 340px at 85% 15%, rgba(224, 145, 50, 0.16), transparent 70%),
-        radial-gradient(480px 280px at 10% 85%, rgba(180, 83, 9, 0.10), transparent 70%);
+        linear-gradient(108deg, rgba(12, 10, 9, 0.94) 42%, rgba(12, 10, 9, 0.80) 100%),
+        url('./images/03_baklava_deri.webp') center/cover no-repeat;
     }
     .hero-grid {
       display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 38px; align-items: center;
@@ -183,6 +183,33 @@
     .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
     .card p { font-size: 14px; color: var(--muted); }
 
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .gal-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; cursor: pointer; transition: transform 0.22s, border-color 0.22s;
+    }
+    .gal-card:hover { transform: translateY(-4px); border-color: rgba(224, 145, 50, 0.5); }
+    .gal-card img { width: 100%; height: 225px; object-fit: cover; display: block; }
+    .gal-cap { padding: 13px 16px; }
+    .gal-cap strong { display: block; font-size: 14.5px; font-weight: 700; margin-bottom: 2px; }
+    .gal-cap span { font-size: 12.5px; color: var(--muted); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+      flex-direction: column; gap: 12px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.7); }
+    .lightbox-cap { font-size: 14px; color: #e7e5e4; font-weight: 600; text-align: center; }
+    .lightbox-close {
+      position: absolute; top: 18px; right: 22px; background: rgba(255,255,255,0.14);
+      color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%;
+      font-size: 22px; cursor: pointer; font-weight: 700;
+    }
+
     /* Process / Why Us */
     .alt-bg {
       background: rgba(255,255,255,0.015);
@@ -245,7 +272,7 @@
     }
 
     @media (max-width: 900px) {
-      .hero-grid, .grid-3, .why-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid, .grid-3, .gallery-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .floating-wa { display: none; }
       .mobile-bar { display: flex; }
@@ -271,6 +298,7 @@
       </a>
       <div class="nav-links">
         <a href="#hizmetler">Hizmetler</a>
+        <a href="#galeri">Atölyemiz</a>
         <a href="#neden-biz">Neden Biz?</a>
         <a href="#yorumlar">Yorumlar</a>
         <a href="#iletisim">Adres & Harita</a>
@@ -373,7 +401,61 @@
     </div>
   </section>
 
-  <section id="neden-biz" class="alt-bg">
+  <section id="galeri" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Gerçek Atölye &amp; Malzeme Vitrini</div>
+        <h2>Atölyemizden Kareler</h2>
+        <p>Nazilli Yeni Sanayi Sitesi'ndeki atölyemiz, 1. sınıf baklava dikişli deri/kumaş rulolarımız, renk kartelalarımız ve Engin Usta'nın el işçiliği. (Büyütmek için fotoğraflara tıklayın.)</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gal-card" onclick="openLb('./images/01_dis_cephe.jpg', 'Cintosun Oto Döşeme & Kaporta — Nazilli Yeni Sanayi 523. Sk.')">
+          <img src="./images/01_dis_cephe.webp" alt="Cintosun Oto Döşeme Nazilli Dış Cephe" loading="lazy" style="object-position: center 22%;" />
+          <div class="gal-cap">
+            <strong>Atölyemiz &amp; Dış Cephe</strong>
+            <span>Yeni Sanayi Sitesi, 523. Sk. D/9 Blok • Nazilli</span>
+          </div>
+        </div>
+        <div class="gal-card" onclick="openLb('./images/02_engin_usta_tavan.jpg', 'Engin Cintosun — Sunrooflu Tavan Döşemesi Hazırlığı')">
+          <img src="./images/02_engin_usta_tavan.webp" alt="Engin Usta Tavan Döşeme İşçiliği" loading="lazy" style="object-position: center 25%;" />
+          <div class="gal-cap">
+            <strong>Titiz Tavan Döşemesi İşçiliği</strong>
+            <span>Engin Usta ile sarkma yapmayan garantili tavan yenileme</span>
+          </div>
+        </div>
+        <div class="gal-card" onclick="openLb('./images/03_baklava_deri.jpg', '1. Sınıf Baklava Dikişli Deri ve Döşeme Kumaşı Seçenekleri')">
+          <img src="./images/03_baklava_deri.webp" alt="Baklava Dikişli Oto Döşeme Derileri" loading="lazy" />
+          <div class="gal-cap">
+            <strong>Baklava Dikişli Özel Deriler</strong>
+            <span>Gri, siyah, krem ve bordo 1. sınıf döşeme ruloları</span>
+          </div>
+        </div>
+        <div class="gal-card" onclick="openLb('./images/05_koltuk_kilifi_vitrin.jpg', 'Hazır ve Araca Özel Oto Koltuk Kılıfı Çeşitlerimiz')">
+          <img src="./images/05_koltuk_kilifi_vitrin.webp" alt="Oto Koltuk Kılıfı Vitrini ve Engin Usta" loading="lazy" style="object-position: center 30%;" />
+          <div class="gal-cap">
+            <strong>Oto Koltuk Kılıfı Vitrini</strong>
+            <span>Her marka ve modele uygun spor ve klasik kılıf serileri</span>
+          </div>
+        </div>
+        <div class="gal-card" onclick="openLb('./images/04_atolye_kartela.jpg', 'Geniş Renk ve Kumaş Kartelamız (otom & Özel Kumaşlar)')">
+          <img src="./images/04_atolye_kartela.webp" alt="Cintosun Oto Döşeme Renk Kartelası" loading="lazy" />
+          <div class="gal-cap">
+            <strong>Geniş Renk &amp; Kumaş Kartelası</strong>
+            <span>Aracınızın orijinal tonuna birebir uyan onlarca seçenek</span>
+          </div>
+        </div>
+        <div class="gal-card" onclick="openLb('./images/06_kumas_ve_kilif_stok.jpg', 'Orijinal Tavan Kumaşları ve otom Line/Comfort Design Serileri')">
+          <img src="./images/06_kumas_ve_kilif_stok.webp" alt="Tavan Kumaşı ve Kılıf Stokları" loading="lazy" />
+          <div class="gal-cap">
+            <strong>Tavan Kumaşı &amp; Kılıf Stoğu</strong>
+            <span>Anında montaj için hazır orijinal tavan kumaşı ve kılıflar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="neden-biz">
     <div class="container">
       <div class="sec-head">
         <div class="eyebrow">Nazilli'de Güvenin Adresi</div>
@@ -494,7 +576,21 @@
     <a href="https://wa.me/905445289440?text=Merhaba%20Engin%20Usta%2C%20oto%20d%C3%B6%C5%9Feme%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
   </div>
 
+  <div class="lightbox" id="lb" onclick="closeLb()">
+    <button class="lightbox-close" onclick="closeLb()">×</button>
+    <img id="lbImg" src="" alt="Önizleme" onclick="event.stopPropagation()" />
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+
   <script>
+    function openLb(src, cap) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCap').textContent = cap;
+      document.getElementById('lb').classList.add('open');
+    }
+    function closeLb() {
+      document.getElementById('lb').classList.remove('open');
+    }
     function openWhatsApp() {
       const car = document.getElementById('carInfo').value.trim() || "Belirtilmedi";
       const srv = document.getElementById('servicePick').value;
