@@ -677,11 +677,13 @@
     let activeCat = 'all';
     let catalogLoaded = false;
 
-    // 5-Second Auto-Advancing Photo Carousel State
+    // 5-Second Seamless Infinite Auto-Advancing Photo Carousel
     let photoModels = [];
     let slideIndex = 0;
+    let cloneCount = 4;
     let autoTimer = null;
     let isPaused = false;
+    let isJumping = false;
 
     function visiblePerView() {
       const w = window.innerWidth;
@@ -690,8 +692,30 @@
       return 4;
     }
 
+    function renderSlideCard(m) {
+      const cond = m.condition || 'Sıfır';
+      const priceBadge = m.price ? `<span class="card-price-pill">${m.price}</span>` : '';
+      const waText = encodeURIComponent(`Merhaba, Ceylan Motor web sitenizden yazıyorum.\n${m.name} (${cond})${m.price ? ' - ' + m.price : ''} için güncel stok, taksit ve takas bilgisi alabilir miyim?`);
+      return `
+        <div class="carousel-slide">
+          <div class="card">
+            <div class="card-stage">
+              <span class="card-cond-pill">${cond}</span>
+              ${priceBadge}
+              <img class="card-img" src="${m.img}" alt="${m.name}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="model-tag">${m.tag || 'ARORA'}</span>
+              <h3>${m.name}</h3>
+              <p>${m.info || ''}</p>
+              <a href="https://wa.me/905437164958?text=${waText}" target="_blank" rel="noopener" class="model-cta">💬 ${m.price ? 'Hemen Bilgi Al →' : 'Sıfır / 2. El Fiyat Sor →'}</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function buildPhotoCarousel() {
-      // Deduplicate by image so every unique official Arora model photo gets its own showcase card
       const seenImg = new Set();
       photoModels = [];
       for (const m of ARORA_MODELS) {
@@ -703,49 +727,61 @@
       const track = document.getElementById('carouselTrack');
       if (!track || !photoModels.length) return;
 
-      track.innerHTML = photoModels.map(m => {
-        const cond = m.condition || 'Sıfır';
-        const priceBadge = m.price ? `<span class="card-price-pill">${m.price}</span>` : '';
-        const waText = encodeURIComponent(`Merhaba, Ceylan Motor web sitenizden yazıyorum.\n${m.name} (${cond})${m.price ? ' - ' + m.price : ''} için güncel stok, taksit ve takas bilgisi alabilir miyim?`);
-        return `
-          <div class="carousel-slide">
-            <div class="card">
-              <div class="card-stage">
-                <span class="card-cond-pill">${cond}</span>
-                ${priceBadge}
-                <img class="card-img" src="${m.img}" alt="${m.name}" loading="lazy" />
-              </div>
-              <div class="card-body">
-                <span class="model-tag">${m.tag || 'ARORA'}</span>
-                <h3>${m.name}</h3>
-                <p>${m.info || ''}</p>
-                <a href="https://wa.me/905437164958?text=${waText}" target="_blank" rel="noopener" class="model-cta">💬 ${m.price ? 'Hemen Bilgi Al →' : 'Sıfır / 2. El Fiyat Sor →'}</a>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      cloneCount = Math.min(4, photoModels.length);
+      const looped = photoModels.concat(photoModels.slice(0, cloneCount));
+      track.innerHTML = looped.map(renderSlideCard).join('');
 
       slideIndex = 0;
-      updateCarouselPosition();
+      applyTransform(false);
       restartAutoTimer();
     }
 
-    function updateCarouselPosition() {
+    function applyTransform(animate = true) {
       const track = document.getElementById('carouselTrack');
       const slides = track ? track.children : [];
       if (!slides.length) return;
-      const perView = visiblePerView();
-      const maxIdx = Math.max(0, slides.length - perView);
-      if (slideIndex > maxIdx) slideIndex = 0;
-      if (slideIndex < 0) slideIndex = maxIdx;
       const gap = 16;
       const slideW = slides[0].getBoundingClientRect().width + gap;
+      track.style.transition = animate ? 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
       track.style.transform = `translateX(-${slideIndex * slideW}px)`;
+
       const counter = document.getElementById('slideCounter');
-      if (counter) {
-        const endShow = Math.min(slides.length, slideIndex + perView);
-        counter.textContent = perView === 1 ? `${slideIndex + 1} / ${slides.length}` : `${slideIndex + 1}-${endShow} / ${slides.length}`;
+      if (counter && photoModels.length) {
+        const perView = visiblePerView();
+        const cur = (slideIndex % photoModels.length) + 1;
+        counter.textContent = perView === 1 ? `${cur} / ${photoModels.length}` : `${cur} / ${photoModels.length}`;
+      }
+    }
+
+    function advanceSeamless(delta) {
+      if (isJumping || photoModels.length <= 1) return;
+      const total = photoModels.length;
+
+      if (delta > 0) {
+        slideIndex += 1;
+        applyTransform(true);
+        if (slideIndex >= total) {
+          isJumping = true;
+          setTimeout(() => {
+            slideIndex = 0;
+            applyTransform(false);
+            isJumping = false;
+          }, 680);
+        }
+      } else {
+        if (slideIndex <= 0) {
+          slideIndex = total;
+          applyTransform(false);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              slideIndex = total - 1;
+              applyTransform(true);
+            });
+          });
+        } else {
+          slideIndex -= 1;
+          applyTransform(true);
+        }
       }
     }
 
@@ -762,22 +798,14 @@
       restartProgressBar();
       autoTimer = setInterval(() => {
         if (!isPaused && photoModels.length > 1) {
-          const perView = visiblePerView();
-          const maxIdx = Math.max(0, photoModels.length - perView);
-          slideIndex = slideIndex >= maxIdx ? 0 : slideIndex + 1;
-          updateCarouselPosition();
+          advanceSeamless(1);
           restartProgressBar();
         }
       }, 5000);
     }
 
     function moveSlide(delta) {
-      const perView = visiblePerView();
-      const maxIdx = Math.max(0, photoModels.length - perView);
-      slideIndex += delta;
-      if (slideIndex > maxIdx) slideIndex = 0;
-      if (slideIndex < 0) slideIndex = maxIdx;
-      updateCarouselPosition();
+      advanceSeamless(delta);
       restartAutoTimer();
     }
 
@@ -795,7 +823,7 @@
         if (Math.abs(dx) > 40) moveSlide(dx < 0 ? 1 : -1);
         else restartAutoTimer();
       }, { passive: true });
-      window.addEventListener('resize', updateCarouselPosition);
+      window.addEventListener('resize', () => applyTransform(false));
     })();
 
     async function loadCatalogData() {
