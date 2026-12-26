@@ -139,23 +139,94 @@
     .sec-head h2 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; letter-spacing: -0.6px; margin-bottom: 8px; }
     .sec-head p { color: var(--muted); font-size: 15px; max-width: 650px; }
 
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    /* 5-Second Auto-Advancing Official Arora Photo Carousel */
+    .carousel-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+      margin-bottom: 24px;
+    }
+    .carousel-head .sec-head { margin-bottom: 0; }
+    .carousel-controls {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .slide-counter {
+      font-size: 13px; font-weight: 800; color: #cbd5e1;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+    }
+    .car-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--surface); border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #ffffff; font-size: 18px; font-weight: 800; cursor: pointer;
+      display: grid; place-items: center; transition: all 0.2s;
+    }
+    .car-btn:hover { background: var(--red); border-color: var(--red); transform: scale(1.06); }
+
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+      border-radius: 16px;
+      touch-action: pan-y;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 16px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .carousel-slide {
+      flex: 0 0 calc((100% - 48px) / 4);
+      min-width: 0;
+    }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-      transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column; height: 100%;
     }
-    .card:hover { transform: translateY(-4px); border-color: rgba(239, 68, 68, 0.45); }
+    .card:hover { transform: translateY(-4px); border-color: rgba(239, 68, 68, 0.55); }
     .card-stage {
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      height: 190px; padding: 14px; display: flex; align-items: center; justify-content: center;
-      border-bottom: 1px solid var(--border);
+      height: 185px; padding: 14px; display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--border); position: relative;
+    }
+    .card-price-pill {
+      position: absolute; top: 10px; right: 10px;
+      background: #052e16; color: #86efac; border: 1px solid rgba(34, 197, 94, 0.5);
+      font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    }
+    .card-cond-pill {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(15, 23, 42, 0.85); color: #f8fafc;
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
     }
     .card-img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
     .model-tag { font-size: 11px; font-weight: 800; color: #fca5a5; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
-    .card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 6px; }
-    .card p { font-size: 13.2px; color: var(--muted); flex: 1; }
-    .model-cta { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--red); text-decoration: none; }
+    .card h3 { font-size: 15.8px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+    .card p { font-size: 13px; color: var(--muted); flex: 1; line-height: 1.45; }
+    .model-cta { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 800; color: #86efac; text-decoration: none; }
+    .model-cta:hover { color: #bbf7d0; }
+
+    .carousel-progress {
+      margin-top: 14px; height: 4px; background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px; overflow: hidden;
+    }
+    .carousel-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--red), #f97316);
+      border-radius: 999px;
+    }
+    .carousel-progress-bar.running {
+      animation: slideTimer 5s linear forwards;
+    }
+    @keyframes slideTimer {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .cat-thumb-wrap {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      height: 105px; border-radius: 10px; padding: 8px; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cat-thumb-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 
     /* Expandable All Arora Models Drawer */
     .drawer-wrap {
@@ -319,13 +390,19 @@
     }
     .mobile-bar a { flex: 1; padding: 12px 10px; font-size: 14px; }
 
+    @media (max-width: 1060px) {
+      .carousel-slide { flex: 0 0 calc((100% - 16px) / 2); }
+    }
     @media (max-width: 900px) {
-      .hero-grid, .grid-4, .grid-3, .contact-grid, .catalog-grid { grid-template-columns: 1fr; }
+      .hero-grid, .grid-3, .contact-grid, .catalog-grid { grid-template-columns: 1fr; }
       .drawer-trigger { flex-direction: column; align-items: flex-start; }
       .model-search { width: 100%; }
       .nav-links { display: none; }
       .floating-wa { display: none; }
       .mobile-bar { display: flex; }
+    }
+    @media (max-width: 620px) {
+      .carousel-slide { flex: 0 0 100%; }
     }
   </style>
 </head>
@@ -426,56 +503,24 @@
 
   <section id="modeller" class="alt-bg">
     <div class="container">
-      <div class="sec-head">
-        <div class="eyebrow">Arora Yetkili Bayi Vitrini</div>
-        <h2>En Çok Tercih Edilen Arora Modelleri</h2>
-        <p>Sıfır kutulu modellerin yanında elimizdeki temiz 2. el stok için de WhatsApp'tan anlık fotoğraf ve fiyat isteyebilirsin.</p>
+      <div class="carousel-head">
+        <div class="sec-head">
+          <div class="eyebrow">Arora Yetkili Bayi Vitrini • Otomatik Kayan Galeri</div>
+          <h2>Tüm Resimli Arora Modelleri</h2>
+          <p>Scooter'dan 3 teker elektrikliye, touring'den ATV'ye resimli tüm Arora modelleri 5 saniyede bir yana kayarak vitrinde döner. Üzerine gelince durur, oklarla istediğin yöne geçebilirsin.</p>
+        </div>
+        <div class="carousel-controls">
+          <span class="slide-counter" id="slideCounter">1 / 27</span>
+          <button type="button" class="car-btn" aria-label="Önceki Model" onclick="moveSlide(-1)">‹</button>
+          <button type="button" class="car-btn" aria-label="Sonraki Model" onclick="moveSlide(1)">›</button>
+        </div>
       </div>
-      <div class="grid-4">
-        <div class="card">
-          <div class="card-stage">
-            <img class="card-img" src="./images/arora_cappuccino.webp" alt="Arora Cappuccino Pro 125" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <span class="model-tag">ARORA SCOOTER</span>
-            <h3>Arora Cappuccino 50 / Pro 125</h3>
-            <p>B ehliyetle kullanılabilen 50 cc ve seri 125 cc seçeneğiyle Kuyucak'ta en çok sorulan şehir içi scooter. Az yakar, parçası boldur.</p>
-            <a href="#fiyat" class="model-cta">Sıfır / 2. El Fiyat Sor →</a>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-stage">
-            <img class="card-img" src="./images/arora_ruzgar_3teker.webp" alt="Arora Rüzgar New 3 Teker Elektrikli" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <span class="model-tag">ARORA 3 TEKER ELEKTRİKLİ</span>
-            <h3>Arora Rüzgar New</h3>
-            <p>Denge derdi yok, geniş arka sepetiyle pazar ve günlük işler için birebir. Şarjı ekonomik, kurulu halde kapına teslim ediyoruz.</p>
-            <a href="#fiyat" class="model-cta">Sıfır / 2. El Fiyat Sor →</a>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-stage">
-            <img class="card-img" src="./images/arora_mt125.webp" alt="Arora MT 125" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <span class="model-tag">ARORA NAKED / SPOR</span>
-            <h3>Arora MT 125</h3>
-            <p>Gençlerin gözdesi, diri duruşlu 125 cc vitesli motosiklet. Disk fren, dijital ekran ve sağlam yol tutuşuyla başlangıç için ideal.</p>
-            <a href="#fiyat" class="model-cta">Sıfır / 2. El Fiyat Sor →</a>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-stage">
-            <img class="card-img" src="./images/arora_touring.webp" alt="Arora GS 525 Touring" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <span class="model-tag">ARORA TOURING</span>
-            <h3>Arora GS 525</h3>
-            <p>Uzun yolda yormayan touring kasası, 3'lü alüminyum çanta seti, güçlü tork ve ABS fren sistemiyle yola hazır.</p>
-            <a href="#fiyat" class="model-cta">Sıfır / 2. El Fiyat Sor →</a>
-          </div>
-        </div>
+
+      <div class="carousel-viewport" id="carouselViewport">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+      <div class="carousel-progress">
+        <div class="carousel-progress-bar" id="carouselProgressBar"></div>
       </div>
 
       <!-- AÇILIR TÜM ARORA MODELLERİ ÇEKMECESİ -->
@@ -623,15 +668,135 @@
     }
 
     let ARORA_MODELS = [
-      { name: "Arora Cappuccino 50 / Pro 50 / S50", cat: "scooter", tag: "B Ehliyet", condition: "Sıfır & 2. El", price: "", stock: "Stokta", info: "Retro kasa, 50 cc, sigorta/vergi avantajlı şehir içi scooter." },
-      { name: "Arora Cappuccino 125 / Pro 125 / S125", cat: "scooter", tag: "125 cc", condition: "Sıfır & 2. El", price: "", stock: "Stokta", info: "Akıllı anahtar, güçlü 125 cc motor ve şık klasik tasarım." },
-      { name: "Arora Rüzgar New / Rüzgar Pro", cat: "elektrikli", tag: "3 Teker", condition: "Sıfır & 2. El", price: "", stock: "Stokta", info: "650W motor, ileri-geri vites, kilitli arka sepet, adrese teslim." },
-      { name: "Arora MT 125", cat: "touring", tag: "125 cc Naked", condition: "Sıfır & 2. El", price: "", stock: "Stokta", info: "Keskin spor çizgiler, disk fren ve dijital gösterge." },
-      { name: "Arora GS 525", cat: "touring", tag: "Touring ABS", condition: "Sıfır", price: "", stock: "Sipariş / Stok", info: "3'lü alüminyum çanta setli, ABS'li uzun yol touring modeli." }
+      { name: "Arora Cappuccino 50 / Pro 50 / S50", cat: "scooter", tag: "B Ehliyet", condition: "Sıfır & 2. El", price: "", stock: "Stokta", img: "./images/models/arora_cappucino_pro_125.webp", info: "Retro kasa, 50 cc, sigorta/vergi avantajlı şehir içi scooter." },
+      { name: "Arora Rüzgar New / Rüzgar Pro", cat: "elektrikli", tag: "3 Teker", condition: "Sıfır & 2. El", price: "", stock: "Stokta", img: "./images/models/arora_ruzgar_new.webp", info: "650W motor, ileri-geri vites, kilitli arka sepet, adrese teslim." },
+      { name: "Arora MT 125", cat: "touring", tag: "125 cc Naked", condition: "Sıfır & 2. El", price: "", stock: "Stokta", img: "./images/models/arora_mt125.webp", info: "Keskin spor çizgiler, disk fren ve dijital gösterge." },
+      { name: "Arora GS 525", cat: "touring", tag: "Touring ABS", condition: "Sıfır", price: "", stock: "Sipariş / Stok", img: "./images/models/arora_gs_525.webp", info: "3'lü alüminyum çanta setli, ABS'li uzun yol touring modeli." }
     ];
 
     let activeCat = 'all';
     let catalogLoaded = false;
+
+    // 5-Second Auto-Advancing Photo Carousel State
+    let photoModels = [];
+    let slideIndex = 0;
+    let autoTimer = null;
+    let isPaused = false;
+
+    function visiblePerView() {
+      const w = window.innerWidth;
+      if (w <= 620) return 1;
+      if (w <= 1060) return 2;
+      return 4;
+    }
+
+    function buildPhotoCarousel() {
+      // Deduplicate by image so every unique official Arora model photo gets its own showcase card
+      const seenImg = new Set();
+      photoModels = [];
+      for (const m of ARORA_MODELS) {
+        if (m.img && !seenImg.has(m.img)) {
+          seenImg.add(m.img);
+          photoModels.push(m);
+        }
+      }
+      const track = document.getElementById('carouselTrack');
+      if (!track || !photoModels.length) return;
+
+      track.innerHTML = photoModels.map(m => {
+        const cond = m.condition || 'Sıfır';
+        const priceBadge = m.price ? `<span class="card-price-pill">${m.price}</span>` : '';
+        const waText = encodeURIComponent(`Merhaba, Ceylan Motor web sitenizden yazıyorum.\n${m.name} (${cond})${m.price ? ' - ' + m.price : ''} için güncel stok, taksit ve takas bilgisi alabilir miyim?`);
+        return `
+          <div class="carousel-slide">
+            <div class="card">
+              <div class="card-stage">
+                <span class="card-cond-pill">${cond}</span>
+                ${priceBadge}
+                <img class="card-img" src="${m.img}" alt="${m.name}" loading="lazy" />
+              </div>
+              <div class="card-body">
+                <span class="model-tag">${m.tag || 'ARORA'}</span>
+                <h3>${m.name}</h3>
+                <p>${m.info || ''}</p>
+                <a href="https://wa.me/905437164958?text=${waText}" target="_blank" rel="noopener" class="model-cta">💬 ${m.price ? 'Hemen Bilgi Al →' : 'Sıfır / 2. El Fiyat Sor →'}</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      slideIndex = 0;
+      updateCarouselPosition();
+      restartAutoTimer();
+    }
+
+    function updateCarouselPosition() {
+      const track = document.getElementById('carouselTrack');
+      const slides = track ? track.children : [];
+      if (!slides.length) return;
+      const perView = visiblePerView();
+      const maxIdx = Math.max(0, slides.length - perView);
+      if (slideIndex > maxIdx) slideIndex = 0;
+      if (slideIndex < 0) slideIndex = maxIdx;
+      const gap = 16;
+      const slideW = slides[0].getBoundingClientRect().width + gap;
+      track.style.transform = `translateX(-${slideIndex * slideW}px)`;
+      const counter = document.getElementById('slideCounter');
+      if (counter) {
+        const endShow = Math.min(slides.length, slideIndex + perView);
+        counter.textContent = perView === 1 ? `${slideIndex + 1} / ${slides.length}` : `${slideIndex + 1}-${endShow} / ${slides.length}`;
+      }
+    }
+
+    function restartProgressBar() {
+      const bar = document.getElementById('carouselProgressBar');
+      if (!bar) return;
+      bar.classList.remove('running');
+      void bar.offsetWidth;
+      if (!isPaused) bar.classList.add('running');
+    }
+
+    function restartAutoTimer() {
+      if (autoTimer) clearInterval(autoTimer);
+      restartProgressBar();
+      autoTimer = setInterval(() => {
+        if (!isPaused && photoModels.length > 1) {
+          const perView = visiblePerView();
+          const maxIdx = Math.max(0, photoModels.length - perView);
+          slideIndex = slideIndex >= maxIdx ? 0 : slideIndex + 1;
+          updateCarouselPosition();
+          restartProgressBar();
+        }
+      }, 5000);
+    }
+
+    function moveSlide(delta) {
+      const perView = visiblePerView();
+      const maxIdx = Math.max(0, photoModels.length - perView);
+      slideIndex += delta;
+      if (slideIndex > maxIdx) slideIndex = 0;
+      if (slideIndex < 0) slideIndex = maxIdx;
+      updateCarouselPosition();
+      restartAutoTimer();
+    }
+
+    // Hover pause + Touch swipe support
+    (function setupCarouselInteractions() {
+      const vp = document.getElementById('carouselViewport');
+      if (!vp) return;
+      vp.addEventListener('mouseenter', () => { isPaused = true; const b = document.getElementById('carouselProgressBar'); if (b) b.classList.remove('running'); });
+      vp.addEventListener('mouseleave', () => { isPaused = false; restartAutoTimer(); });
+      let touchStartX = 0;
+      vp.addEventListener('touchstart', e => { isPaused = true; touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      vp.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        isPaused = false;
+        if (Math.abs(dx) > 40) moveSlide(dx < 0 ? 1 : -1);
+        else restartAutoTimer();
+      }, { passive: true });
+      window.addEventListener('resize', updateCarouselPosition);
+    })();
 
     async function loadCatalogData() {
       if (catalogLoaded) return;
@@ -651,6 +816,7 @@
       } catch (e) {
         // Fallback to embedded list if opened offline
       }
+      buildPhotoCarousel();
     }
 
     async function toggleDrawer() {
@@ -696,10 +862,12 @@
         const cond = m.condition || 'Sıfır';
         const isUsed = cond.toLocaleLowerCase('tr-TR').includes('2. el');
         const priceHtml = m.price ? `<span class="cat-price">${m.price}</span>` : '';
+        const thumbHtml = m.img ? `<div class="cat-thumb-wrap"><img src="${m.img}" alt="${m.name}" loading="lazy" /></div>` : '';
         const waText = encodeURIComponent(`Merhaba, Ceylan Motor web sitenizden yazıyorum.\n${m.name} (${cond})${m.price ? ' - ' + m.price : ''} için güncel stok, taksit ve takas bilgisi alabilir miyim?`);
         return `
           <div class="cat-item">
             <div>
+              ${thumbHtml}
               <div class="cat-item-top">
                 <h4>${m.name}</h4>
                 <span class="cat-badge">${m.tag || 'Arora'}</span>
@@ -715,7 +883,7 @@
         `;
       }).join('');
     }
-    // Preload JSON quietly in background
+    // Load JSON & start 5-second auto-sliding Arora showcase immediately!
     loadCatalogData();
   </script>
 </body>
