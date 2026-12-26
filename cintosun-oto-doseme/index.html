@@ -201,19 +201,20 @@
     }
     .ba-head h3 { font-size: 19px; font-weight: 800; }
     .ba-head span { font-size: 13px; color: var(--accent-bright); font-weight: 700; }
-    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ba-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .ba-card {
       position: relative; border-radius: 14px; overflow: hidden;
       border: 1px solid var(--border); cursor: pointer; background: #000;
     }
-    .ba-card img { width: 100%; height: 270px; object-fit: cover; display: block; transition: transform 0.25s; }
+    .ba-card img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform 0.25s; }
     .ba-card:hover img { transform: scale(1.03); }
     .ba-badge {
-      position: absolute; top: 12px; left: 12px; z-index: 2;
-      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      position: absolute; top: 10px; left: 10px; z-index: 2;
+      padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
       letter-spacing: 0.5px; text-transform: uppercase;
     }
     .ba-badge.before { background: rgba(220, 38, 38, 0.92); color: #fff; }
+    .ba-badge.work { background: rgba(217, 119, 6, 0.94); color: #fff; }
     .ba-badge.after { background: rgba(22, 163, 74, 0.94); color: #fff; }
     .ba-foot {
       padding: 12px 15px; background: var(--surface-2); font-size: 13px; color: #e7e5e4;
@@ -448,24 +449,32 @@
 
       <div class="ba-wrap">
         <div class="ba-head">
-          <h3>✨ Gerçek Tavan Döşemesi: Önce &amp; Sonra</h3>
-          <span>Aynı Araç • Sunrooflu Tavan Yenileme</span>
+          <h3>✨ Gerçek Tavan Döşemesi: Önce, İşçilik ve Sonra</h3>
+          <span>Aynı Araç • Perde Airbag'li Sunrooflu Tavan Yenileme</span>
         </div>
         <div class="ba-grid">
-          <div class="ba-card" onclick="openLb('./images/02_engin_usta_tavan.jpg', 'ÖNCE: Sarkan tavan kumaşı sökülüp iskelet Engin Usta tarafından sıfırdan temizleniyor')">
-            <span class="ba-badge before">ÖNCE • HAZIRLIK</span>
-            <img src="./images/02_engin_usta_tavan.webp" alt="Tavan Döşeme Öncesi Hazırlık" loading="lazy" style="object-position: center 25%;" />
+          <div class="ba-card" onclick="openLb('./images/09_tavan_once_arac.jpg', 'ÖNCE: Araç içi tavan döşemesi perde hava yastıklarına ve kablolara zarar vermeden sökülür')">
+            <span class="ba-badge before">1. ÖNCE • SÖKÜM</span>
+            <img src="./images/09_tavan_once_arac.webp" alt="Tavan Döşeme Öncesi Araç İçi Söküm" loading="lazy" />
             <div class="ba-foot">
-              <strong>Söküm &amp; İskelet Temizliği</strong>
-              Sarkan eski kumaş ve yanmış sünger tamamen temizlenip yüzeye hazırlık yapılıyor.
+              <strong>Hasarsız Tavan Sökümü</strong>
+              Perde hava yastıkları ve elektrik tesisatına zarar vermeden temiz söküm.
+            </div>
+          </div>
+          <div class="ba-card" onclick="openLb('./images/02_engin_usta_tavan.jpg', 'İŞÇİLİK: Engin Usta eski kumaşı ve yanmış süngeri iskeletten tamamen temizliyor')">
+            <span class="ba-badge work">2. İŞÇİLİK • HAZIRLIK</span>
+            <img src="./images/02_engin_usta_tavan.webp" alt="Engin Usta Tavan İskeleti Temizliği" loading="lazy" style="object-position: center 25%;" />
+            <div class="ba-foot">
+              <strong>Usta Eliyle Yüzey Hazırlığı</strong>
+              Yanmış eski sünger ve tutkal kalıntıları sıfırdan temizlenir.
             </div>
           </div>
           <div class="ba-card" onclick="openLb('./images/07_tavan_sonra_1.jpg', 'SONRA: 1. sınıf orijinal açık krem/beyaz tavan kumaşı ile fabrika çıkışı bitmiş hali')">
-            <span class="ba-badge after">SONRA • BİTMİŞ HALİ</span>
+            <span class="ba-badge after">3. SONRA • BİTMİŞ HALİ</span>
             <img src="./images/07_tavan_sonra_1.webp" alt="Tavan Döşeme Bitmiş Beyaz Hali" loading="lazy" style="object-position: center 55%;" />
             <div class="ba-foot">
               <strong>Sıfır Görünümlü Beyaz/Krem Tavan</strong>
-              Yüksek ısıya dayanıklı yapıştırıcı ve orijinal tavan kumaşıyla kusursuz teslimat.
+              Yüksek ısıya dayanıklı yapıştırıcı ve orijinal kumaşla sarkmaz sonuç.
             </div>
           </div>
         </div>
