@@ -190,6 +190,36 @@
     .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
     .card p { font-size: 14px; color: var(--muted); }
 
+    /* Before / After Showcase */
+    .ba-wrap {
+      background: var(--surface); border: 1px solid rgba(224, 145, 50, 0.35);
+      border-radius: 20px; padding: 22px; margin-bottom: 26px;
+    }
+    .ba-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 16px;
+    }
+    .ba-head h3 { font-size: 19px; font-weight: 800; }
+    .ba-head span { font-size: 13px; color: var(--accent-bright); font-weight: 700; }
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ba-card {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); cursor: pointer; background: #000;
+    }
+    .ba-card img { width: 100%; height: 270px; object-fit: cover; display: block; transition: transform 0.25s; }
+    .ba-card:hover img { transform: scale(1.03); }
+    .ba-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .ba-badge.before { background: rgba(220, 38, 38, 0.92); color: #fff; }
+    .ba-badge.after { background: rgba(22, 163, 74, 0.94); color: #fff; }
+    .ba-foot {
+      padding: 12px 15px; background: var(--surface-2); font-size: 13px; color: #e7e5e4;
+    }
+    .ba-foot strong { color: #fff; display: block; margin-bottom: 2px; font-size: 14px; }
+
     /* Gallery */
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .gal-card {
@@ -279,7 +309,7 @@
     }
 
     @media (max-width: 900px) {
-      .hero-grid, .grid-3, .gallery-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid, .ba-grid, .grid-3, .gallery-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .floating-wa { display: none; }
       .mobile-bar { display: flex; }
@@ -411,16 +441,42 @@
   <section id="galeri" class="alt-bg">
     <div class="container">
       <div class="sec-head">
-        <div class="eyebrow">Gerçek Atölye &amp; Malzeme Vitrini</div>
-        <h2>Atölyemizden Kareler</h2>
-        <p>Nazilli Yeni Sanayi Sitesi'ndeki atölyemiz, 1. sınıf baklava dikişli deri/kumaş rulolarımız, renk kartelalarımız ve Engin Usta'nın el işçiliği. (Büyütmek için fotoğraflara tıklayın.)</p>
+        <div class="eyebrow">Gerçek Atölye &amp; Önce / Sonra Vitrini</div>
+        <h2>Önce / Sonra ve Atölyemizden Kareler</h2>
+        <p>Nazilli Yeni Sanayi Sitesi'ndeki atölyemizde gerçek tavan yenileme sonucu, 1. sınıf baklava dikişli deri/kumaş rulolarımız ve Engin Usta'nın el işçiliği. (Büyütmek için fotoğraflara tıklayın.)</p>
       </div>
+
+      <div class="ba-wrap">
+        <div class="ba-head">
+          <h3>✨ Gerçek Tavan Döşemesi: Önce &amp; Sonra</h3>
+          <span>Aynı Araç • Sunrooflu Tavan Yenileme</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-card" onclick="openLb('./images/02_engin_usta_tavan.jpg', 'ÖNCE: Sarkan tavan kumaşı sökülüp iskelet Engin Usta tarafından sıfırdan temizleniyor')">
+            <span class="ba-badge before">ÖNCE • HAZIRLIK</span>
+            <img src="./images/02_engin_usta_tavan.webp" alt="Tavan Döşeme Öncesi Hazırlık" loading="lazy" style="object-position: center 25%;" />
+            <div class="ba-foot">
+              <strong>Söküm &amp; İskelet Temizliği</strong>
+              Sarkan eski kumaş ve yanmış sünger tamamen temizlenip yüzeye hazırlık yapılıyor.
+            </div>
+          </div>
+          <div class="ba-card" onclick="openLb('./images/07_tavan_sonra_1.jpg', 'SONRA: 1. sınıf orijinal açık krem/beyaz tavan kumaşı ile fabrika çıkışı bitmiş hali')">
+            <span class="ba-badge after">SONRA • BİTMİŞ HALİ</span>
+            <img src="./images/07_tavan_sonra_1.webp" alt="Tavan Döşeme Bitmiş Beyaz Hali" loading="lazy" style="object-position: center 55%;" />
+            <div class="ba-foot">
+              <strong>Sıfır Görünümlü Beyaz/Krem Tavan</strong>
+              Yüksek ısıya dayanıklı yapıştırıcı ve orijinal tavan kumaşıyla kusursuz teslimat.
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="gallery-grid">
-        <div class="gal-card" onclick="openLb('./images/02_engin_usta_tavan.jpg', 'Engin Cintosun — Sunrooflu Tavan Döşemesi Hazırlığı')">
-          <img src="./images/02_engin_usta_tavan.webp" alt="Engin Usta Tavan Döşeme İşçiliği" loading="lazy" style="object-position: center 25%;" />
+        <div class="gal-card" onclick="openLb('./images/08_tavan_sonra_2.jpg', 'Bitmiş Sunrooflu Tavan Detay Görünümü — Sıfır Kırışıklık')">
+          <img src="./images/08_tavan_sonra_2.webp" alt="Sunrooflu Tavan Detay Bitmiş Hali" loading="lazy" />
           <div class="gal-cap">
-            <strong>Engin Usta İş Başında (Tavan Döşeme)</strong>
-            <span>Sarkma yapmayan, titiz ve garantili tavan yenileme</span>
+            <strong>Bitmiş Tavan Detay İşçiliği</strong>
+            <span>Sunroof ve lamba boşluklarında sıfır potluk, net kesim</span>
           </div>
         </div>
         <div class="gal-card" onclick="openLb('./images/01_dis_cephe.jpg', 'Cintosun Oto Döşeme & Kaporta — Nazilli Yeni Sanayi 523. Sk.')">
