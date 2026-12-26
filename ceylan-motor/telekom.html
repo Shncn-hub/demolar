@@ -31,17 +31,27 @@
 
     .top-strip {
       background: #0a1120; border-bottom: 1px solid var(--border);
-      font-size: 13px; color: var(--muted); padding: 8px 0;
+      font-size: 13px; color: var(--muted); padding: 12px 0;
     }
-    .top-strip-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .switch-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .top-strip-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .switch-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
     .sw-btn {
-      display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px;
-      text-decoration: none; font-size: 12px; font-weight: 700; border: 1px solid var(--border);
-      color: #e2e8f0; background: rgba(255,255,255,0.04); transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
+      text-decoration: none; font-size: 14.5px; font-weight: 800; letter-spacing: 0.2px;
+      border: 2px solid var(--border); color: #e2e8f0; background: rgba(255,255,255,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .sw-btn:hover { background: rgba(255,255,255,0.12); }
-    .sw-btn.motor { border-color: rgba(239,68,68,0.45); color: #fca5a5; background: rgba(239,68,68,0.12); }
+    .sw-btn:hover { transform: translateY(-2px); }
+    .sw-btn.motor {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      border-color: rgba(252,165,165,0.8); color: #ffffff;
+      box-shadow: 0 6px 22px rgba(239, 68, 68, 0.45);
+    }
+    .sw-btn.telekom-active {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      border-color: rgba(103,232,249,0.8); color: #ffffff;
+      box-shadow: 0 6px 22px rgba(6, 182, 212, 0.48);
+    }
 
     nav {
       position: sticky; top: 0; z-index: 50;
@@ -200,8 +210,9 @@
   <div class="top-strip">
     <div class="container top-strip-inner">
       <div class="switch-links">
-        <a href="./index.html" class="sw-btn">← Ana Ekran</a>
-        <a href="./motor.html" class="sw-btn motor">🏍️ Ceylan Motor'a Geç</a>
+        <a href="./index.html" class="sw-btn">🏠 Ana Ekran</a>
+        <a href="./motor.html" class="sw-btn motor">🏍️ MOTOR</a>
+        <a href="./telekom.html" class="sw-btn telekom-active">📱 TELEKOM</a>
       </div>
       <span>☎️ Mağaza Telefon: <strong style="color:#67e8f9;">0256 371 25 64</strong></span>
     </div>

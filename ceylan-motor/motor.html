@@ -28,20 +28,30 @@
     }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    /* Top Switcher Strip */
+    /* Top Bubble Switcher Bar */
     .top-strip {
-      background: #0d1018; border-bottom: 1px solid var(--border);
-      font-size: 13px; color: var(--muted); padding: 8px 0;
+      background: #0b0e17; border-bottom: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); padding: 12px 0;
     }
-    .top-strip-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .switch-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .top-strip-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .switch-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
     .sw-btn {
-      display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px;
-      text-decoration: none; font-size: 12px; font-weight: 700; border: 1px solid var(--border);
-      color: #e2e8f0; background: rgba(255,255,255,0.04); transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
+      text-decoration: none; font-size: 14.5px; font-weight: 800; letter-spacing: 0.2px;
+      border: 2px solid var(--border); color: #e2e8f0; background: rgba(255,255,255,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .sw-btn:hover { background: rgba(255,255,255,0.12); }
-    .sw-btn.telekom { border-color: rgba(34,211,238,0.45); color: #67e8f9; background: rgba(6,182,212,0.12); }
+    .sw-btn:hover { transform: translateY(-2px); }
+    .sw-btn.motor-active {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      border-color: rgba(252,165,165,0.8); color: #ffffff;
+      box-shadow: 0 6px 22px rgba(239, 68, 68, 0.48);
+    }
+    .sw-btn.telekom {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      border-color: rgba(103,232,249,0.8); color: #ffffff;
+      box-shadow: 0 6px 22px rgba(6, 182, 212, 0.42);
+    }
 
     nav {
       position: sticky; top: 0; z-index: 50;
@@ -213,8 +223,9 @@
   <div class="top-strip">
     <div class="container top-strip-inner">
       <div class="switch-links">
-        <a href="./index.html" class="sw-btn">← Ana Ekran</a>
-        <a href="./telekom.html" class="sw-btn telekom">📱 Ceylan Telekom'a Geç</a>
+        <a href="./index.html" class="sw-btn">🏠 Ana Ekran</a>
+        <a href="./motor.html" class="sw-btn motor-active">🏍️ MOTOR</a>
+        <a href="./telekom.html" class="sw-btn telekom">📱 TELEKOM</a>
       </div>
       <span>📞 Motor Satış &amp; Servis: <strong style="color:#fca5a5;">0543 716 49 58</strong></span>
     </div>
