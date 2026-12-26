@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ceylan Motor | Arora Fabrika Satış Mağazası &amp; Yetkili Servis | Kuyucak</title>
-  <meta name="description" content="Kuyucak Ceylan Motor Arora Fabrika Satış Mağazası. Sıfır Arora Cappuccino, MT125, GS 525, Rüzgar elektrikli 3 teker, adrese teslimat ve yetkili servis." />
+  <meta name="description" content="Kuyucak Ceylan Motor Arora Fabrika Satış Mağazası. Sıfır Arora motosikletler, temiz kontrollü 2. el motorlar, değerinde takas, elektrikli 3 teker, kapıya teslimat ve yetkili servis." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -253,53 +253,61 @@
   <header class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="pill-red">🏍️ ARORA FABRİKA SATIŞ MAĞAZASI &amp; YETKİLİ SERVİS</span>
-        <h1>Kuyucak'ta <span>Sıfır Arora Motosiklet</span> ve Elektrikli 3 Teker</h1>
+        <span class="pill-red">🏍️ ARORA YETKİLİ BAYİ • SIFIR &amp; 2. EL MOTOSİKLET</span>
+        <h1>Kuyucak'ta <span>Sıfır &amp; 2. El Motor</span> ve Elektrikli 3 Teker</h1>
         <p class="hero-desc">
-          Arora yetkili fabrika satış mağazamızda Cappuccino, MT 125, GS 525 ve elektrikli 3 teker modellerini yakından inceleyin. Peşin, taksitli veya 2. el takas seçenekleriyle Kuyucak ve çevre ilçelere adrese teslimat sağlıyoruz.
+          Sıfır kutulu Arora modellerinin yanında motoru, şasisi kontrol edilmiş temiz 2. el motosikletler de mağazamızda. Eski motorunu getir değerinde takasa alalım, nakitte indirim veya kredi kartına taksit seçenekleriyle aynı gün teslim edelim.
         </p>
         <div class="hero-cta">
           <a href="#fiyat" class="btn btn-wa">💬 WhatsApp'tan Güncel Fiyat Al</a>
-          <a href="tel:+905437164958" class="btn btn-outline">📞 Hemen Ara: 0543 716 49 58</a>
+          <a href="tel:+905437164958" class="btn btn-outline">📞 Direkt Ara: 0543 716 49 58</a>
         </div>
         <div class="stats">
-          <div class="stat"><strong>Adrese Teslim</strong><span>Kuyucak &amp; Çevre İlçeler</span></div>
-          <div class="stat"><strong>Sıfır &amp; Takas</strong><span>Peşin &amp; Kart Taksit</span></div>
+          <div class="stat"><strong>Sıfır &amp; 2. El</strong><span>Değerinde Motor Takası</span></div>
+          <div class="stat"><strong>Kapıya Teslim</strong><span>Kuyucak &amp; Çevre İlçeler</span></div>
           <div class="stat"><strong>Yetkili Servis</strong><span>Bakım &amp; Orijinal Parça</span></div>
         </div>
       </div>
 
       <div class="quote-card" id="fiyat">
-        <h3>WhatsApp Hızlı Stok &amp; Fiyat Sor</h3>
-        <p class="sub">İlgilendiğiniz Arora modelini seçin, mesajınız doğrudan satış ekibimize açılsın.</p>
+        <h3>Güncel Stok &amp; Fiyat Sor</h3>
+        <p class="sub">Sıfır ya da 2. el ne aradığını seç, WhatsApp'tan anında net fiyat ve taksit bilgisini paylaşalım.</p>
         <div class="field">
-          <label>İlgilendiğiniz Arora Modeli</label>
+          <label>Sıfır mı, 2. El mi Arıyorsun?</label>
+          <select id="condPick">
+            <option value="Sıfır (0 km) Arora">✨ Sıfır (0 km) Arora Modelleri</option>
+            <option value="Temiz 2. El Motosiklet / Elektrikli">🔄 Temiz, Kontrollü 2. El Stok</option>
+            <option value="Kendi Motorumu Takasa Vermek İstiyorum">🤝 Eski Motorumu Takasa Vereceğim</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Hangi Model / Tarz?</label>
           <select id="itemPick">
             <option value="Arora Cappuccino 50 / Pro 125 Scooter">🏍️ Arora Cappuccino 50 / Pro 125 Scooter</option>
             <option value="Arora Rüzgar New / Elektrikli 3 Teker (Adrese Teslim)">⚡ Arora Rüzgar New / Elektrikli 3 Teker</option>
             <option value="Arora MT 125 / Naked & Spor Serisi">🔥 Arora MT 125 / Naked &amp; Spor Serisi</option>
             <option value="Arora GS 525 / Touring Serisi">🧭 Arora GS 525 / Touring Serisi</option>
-            <option value="Diğer Arora Modelleri (Stok Bilgisi)">📋 Diğer Arora Modelleri</option>
-            <option value="Arora Yetkili Servis / Bakım / Yedek Parça">🔧 Yetkili Servis / Bakım / Yedek Parça</option>
+            <option value="Bütçeme Uygun Sıfır / 2. El Önerisi">📋 Bütçeme Uygun Sıfır / 2. El Önerisi</option>
+            <option value="Yetkili Servis / Bakım / Yedek Parça">🔧 Yetkili Servis / Bakım / Yedek Parça</option>
           </select>
         </div>
         <div class="field">
-          <label>Ödeme Tercihiniz</label>
+          <label>Ödeme Şekli</label>
           <select id="payType">
-            <option>Kredi Kartına Taksit Seçenekleri</option>
-            <option>Peşin / Nakit Fiyat Bilgisi</option>
-            <option>2. El Takas Değerlendirmesi</option>
+            <option>Kredi Kartına Taksit</option>
+            <option>Nakit / Peşin Fiyat</option>
+            <option>2. El Motor Takas + Fark</option>
           </select>
         </div>
         <div class="field">
           <label>Kısa Not (İsteğe Bağlı)</label>
-          <input type="text" id="modelNote" placeholder="Örn: Renk tercihi, Kuyucak/Nazilli teslimat" />
+          <input type="text" id="modelNote" placeholder="Örn: Bütçem, takas edeceğim motor veya renk tercihi" />
         </div>
         <div class="tip-box">
-          🚚 <strong>Adrese Teslimat:</strong> Elektrikli 3 teker ve sıfır motosikletlerde kapıya teslim imkanımız vardır.
+          🚚 <strong>Kurulu Teslimat:</strong> Elektrikli 3 teker ve motosikletleri kurulumu yapılmış halde kapına kadar getiriyoruz.
         </div>
         <button class="btn btn-wa" style="width:100%" onclick="sendWa()">
-          💬 WhatsApp'tan Fiyat &amp; Stok Sor
+          💬 WhatsApp'tan Net Fiyat Sor
         </button>
       </div>
     </div>
@@ -309,8 +317,8 @@
     <div class="container">
       <div class="sec-head">
         <div class="eyebrow">Arora Yetkili Bayi Vitrini</div>
-        <h2>Öne Çıkan Arora Modelleri</h2>
-        <p>Mağazamızdaki güncel sıfır Arora modellerini inceleyin, renk ve taksit detaylarını tek tıkla öğrenin.</p>
+        <h2>En Çok Tercih Edilen Arora Modelleri</h2>
+        <p>Sıfır kutulu modellerin yanında elimizdeki temiz 2. el stok için de WhatsApp'tan anlık fotoğraf ve fiyat isteyebilirsin.</p>
       </div>
       <div class="grid-4">
         <div class="card">
@@ -320,8 +328,8 @@
           <div class="card-body">
             <span class="model-tag">ARORA SCOOTER</span>
             <h3>Arora Cappuccino 50 / Pro 125</h3>
-            <p>Klasik tasarım, B ehliyet uyumlu 50 cc ve güçlü 125 cc seçenekleri, LED farlar ve konforlu sürüş.</p>
-            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
+            <p>B ehliyetle kullanılabilen 50 cc ve seri 125 cc seçeneğiyle Kuyucak'ta en çok sorulan şehir içi scooter. Az yakar, parçası boldur.</p>
+            <a href="#fiyat" class="model-cta">Sıfır / 2. El Fiyat Sor →</a>
           </div>
         </div>
         <div class="card">
@@ -331,8 +339,8 @@
           <div class="card-body">
             <span class="model-tag">ARORA 3 TEKER ELEKTRİKLİ</span>
             <h3>Arora Rüzgar New</h3>
-            <p>Dengeli 3 tekerlekli yapı, geniş sepet, ekonomik kullanım ve Kuyucak çevresi adrese teslim.</p>
-            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
+            <p>Denge derdi yok, geniş arka sepetiyle pazar ve günlük işler için birebir. Şarjı ekonomik, kurulu halde kapına teslim ediyoruz.</p>
+            <a href="#fiyat" class="model-cta">Sıfır / 2. El Fiyat Sor →</a>
           </div>
         </div>
         <div class="card">
@@ -342,8 +350,8 @@
           <div class="card-body">
             <span class="model-tag">ARORA NAKED / SPOR</span>
             <h3>Arora MT 125</h3>
-            <p>Keskin tasarım, güçlü 125 cc motor, disk fren güvenliği ve modern dijital gösterge paneli.</p>
-            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
+            <p>Gençlerin gözdesi, diri duruşlu 125 cc vitesli motosiklet. Disk fren, dijital ekran ve sağlam yol tutuşuyla başlangıç için ideal.</p>
+            <a href="#fiyat" class="model-cta">Sıfır / 2. El Fiyat Sor →</a>
           </div>
         </div>
         <div class="card">
@@ -353,8 +361,8 @@
           <div class="card-body">
             <span class="model-tag">ARORA TOURING</span>
             <h3>Arora GS 525</h3>
-            <p>Uzun yol ve macera için 3'lü alüminyum çanta, yüksek tork, ABS fren ve konforlu touring sürüşü.</p>
-            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
+            <p>Uzun yolda yormayan touring kasası, 3'lü alüminyum çanta seti, güçlü tork ve ABS fren sistemiyle yola hazır.</p>
+            <a href="#fiyat" class="model-cta">Sıfır / 2. El Fiyat Sor →</a>
           </div>
         </div>
       </div>
@@ -378,24 +386,24 @@
   <section id="hizmetler" class="alt-bg">
     <div class="container">
       <div class="sec-head">
-        <div class="eyebrow">Satış Sonrası Güvence</div>
-        <h2>Neden Ceylan Motor?</h2>
+        <div class="eyebrow">Alırken de Binerken de Kafan Rahat</div>
+        <h2>Ceylan Motor'dan Almanın Farkı</h2>
       </div>
       <div class="grid-3">
         <div class="srv-card">
-          <span class="ico">🏭</span>
-          <h3>Arora Fabrika Satış Güvencesi</h3>
-          <p>Sıfır kilometre, faturalı ve resmi garantili Arora modelleri doğrudan yetkili bayiden teslim edilir.</p>
+          <span class="ico">🏍️</span>
+          <h3>Sıfır Arora &amp; Kontrollü 2. El</h3>
+          <p>Sıfır kilometre faturalı Arora modellerinin yanında, motoru ve yürüyeni bizzat kontrol edilmiş temiz 2. el motorları gönül rahatlığıyla alırsın.</p>
         </div>
         <div class="srv-card">
-          <span class="ico">🚚</span>
-          <h3>Kuyucak &amp; Çevre İlçelere Teslimat</h3>
-          <p>Özellikle elektrikli 3 teker ve sıfır scooter modellerinde kurulumu yapılmış halde adrese teslim imkanı.</p>
+          <span class="ico">🤝</span>
+          <h3>Değerinde Takas &amp; Kapıya Teslim</h3>
+          <p>Elindeki motoru ölü fiyata değil gerçek değerinde takasa alıyoruz. Kuyucak ve çevre ilçelere kurulu halde adrese teslimat yapıyoruz.</p>
         </div>
         <div class="srv-card">
           <span class="ico">🔧</span>
-          <h3>Yetkili Servis &amp; Yedek Parça</h3>
-          <p>Periyodik bakım, garanti işlemleri ve orijinal Arora yedek parçaları için satış sonrası da yanınızdayız.</p>
+          <h3>Satış Sonrası Yetkili Servis</h3>
+          <p>Motoru satıp ortadan kaybolmuyoruz. İlk bakımından yedek parçasına, garanti işleminden arızasına kadar muhatabın hep burada.</p>
         </div>
       </div>
     </div>
@@ -460,12 +468,13 @@
 
   <script>
     function sendWa() {
+      const cond = document.getElementById('condPick').value;
       const item = document.getElementById('itemPick').value;
       const pay = document.getElementById('payType').value;
       const note = document.getElementById('modelNote').value.trim();
-      let msg = `Merhaba, Ceylan Motor web sitenizden yazıyorum.\nİlgilendiğim Model: ${item}\nÖdeme Tercihi: ${pay}`;
+      let msg = `Merhaba, Ceylan Motor web sitenizden yazıyorum.\nTercih: ${cond}\nModel: ${item}\nÖdeme: ${pay}`;
       if (note) msg += `\nNot: ${note}`;
-      msg += `\nStok ve güncel fiyat bilgisi alabilir miyim?`;
+      msg += `\nStok ve net fiyat bilgisi alabilir miyim?`;
       window.open("https://wa.me/905437164958?text=" + encodeURIComponent(msg), "_blank", "noopener");
     }
   </script>
