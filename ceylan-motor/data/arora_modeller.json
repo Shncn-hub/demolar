@@ -1,0 +1,395 @@
+{
+  "updated_at": "26.12.2026 17:49",
+  "source": "Arora Resmi Katalog",
+  "count": 43,
+  "priced_count": 0,
+  "models": [
+    {
+      "name": "Arora Cappuccino 50 / Pro 50 / S50",
+      "cat": "scooter",
+      "tag": "B Ehliyet",
+      "condition": "Sıfır & 2. El",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Retro kasa, 50 cc, sigorta/vergi avantajlı şehir içi scooter."
+    },
+    {
+      "name": "Arora Cappuccino 125 / Pro 125 / S125",
+      "cat": "scooter",
+      "tag": "125 cc",
+      "condition": "Sıfır & 2. El",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Akıllı anahtar, güçlü 125 cc motor ve şık klasik tasarım."
+    },
+    {
+      "name": "Arora Mojito 50",
+      "cat": "scooter",
+      "tag": "B Ehliyet",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Kompakt, hafif ve şehir içi pratik 50 cc scooter."
+    },
+    {
+      "name": "Arora Mojito Pro / Pro S 125",
+      "cat": "scooter",
+      "tag": "125 cc",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Loncin motor altyapılı, seri ve ekonomik 125 cc scooter."
+    },
+    {
+      "name": "Arora Safari Pro 125",
+      "cat": "scooter",
+      "tag": "125 cc",
+      "condition": "Sıfır & 2. El",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Sağlam şasi, yüksek tork ve günlük kullanıma uygun kasa."
+    },
+    {
+      "name": "Arora Freedom 50",
+      "cat": "scooter",
+      "tag": "B Ehliyet",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Az yakan, pratik ve uygun maliyetli 50 cc şehir scooterı."
+    },
+    {
+      "name": "Arora Freedom 125",
+      "cat": "scooter",
+      "tag": "125 cc",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "92 kg hafif gövde, CBS fren ve seri şehir performansı."
+    },
+    {
+      "name": "Arora Quantum 125",
+      "cat": "scooter",
+      "tag": "125 cc",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Modern kasa, CBS fren, USB / Type-C girişli scooter."
+    },
+    {
+      "name": "Arora GT 125",
+      "cat": "scooter",
+      "tag": "Su Soğutmalı",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "11 HP su soğutmalı motor, 12 L depo, ön-arka disk CBS fren."
+    },
+    {
+      "name": "Arora Beatrix 150",
+      "cat": "scooter",
+      "tag": "150 cc Maxi",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Loncin motorlu, sportif maxi-scooter duruşu ve yüksek donanım."
+    },
+    {
+      "name": "Arora Max-T Easy 125",
+      "cat": "scooter",
+      "tag": "125 cc Maxi",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Geniş seleli, konforlu otomatik CVT maxi-scooter."
+    },
+    {
+      "name": "Arora Max-T New 150",
+      "cat": "scooter",
+      "tag": "150 cc Maxi",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "15.8 HP güçlü motor, seri ivmelenme ve rahat sürüş."
+    },
+    {
+      "name": "Arora ADV 180",
+      "cat": "scooter",
+      "tag": "ADV Scooter",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Macera tarzı yüksek şasi, bozuk yol ve şehir uyumu."
+    },
+    {
+      "name": "Arora Max Pro 250 / Max S 250",
+      "cat": "scooter",
+      "tag": "250 cc Maxi",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Uzun yol konforlu, yüksek hacimli güçlü maxi-scooter."
+    },
+    {
+      "name": "Arora CG 50",
+      "cat": "touring",
+      "tag": "B Ehliyet",
+      "condition": "Sıfır & 2. El",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Klasik sağlam CG kasası, ekonomik yakıt ve kolay bakım."
+    },
+    {
+      "name": "Arora MT 125",
+      "cat": "touring",
+      "tag": "125 cc Naked",
+      "condition": "Sıfır & 2. El",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Keskin spor çizgiler, disk fren ve dijital gösterge."
+    },
+    {
+      "name": "Arora AR 125",
+      "cat": "touring",
+      "tag": "125 cc",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Günlük işe gidiş gelişe uygun vitesli commuter motosiklet."
+    },
+    {
+      "name": "Arora ARS 200",
+      "cat": "touring",
+      "tag": "200 cc",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Güçlü 200 cc motor, dinamik sürüş ve sağlam gövde."
+    },
+    {
+      "name": "Arora AR 250 / AR 251",
+      "cat": "touring",
+      "tag": "250 cc",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Şehir içi ve ilçeler arası yolculuk için güçlü 250 cc."
+    },
+    {
+      "name": "Arora CK 250",
+      "cat": "touring",
+      "tag": "250 cc",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Sportif duruş ve performans odaklı 250 cc motosiklet."
+    },
+    {
+      "name": "Arora GS 525",
+      "cat": "touring",
+      "tag": "Touring ABS",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "3'lü alüminyum çanta setli, ABS'li uzun yol touring modeli."
+    },
+    {
+      "name": "Arora Rüzgar New / Rüzgar Pro",
+      "cat": "elektrikli",
+      "tag": "3 Teker",
+      "condition": "Sıfır & 2. El",
+      "price": "",
+      "stock": "Stokta",
+      "info": "650W motor, ileri-geri vites, kilitli arka sepet, adrese teslim."
+    },
+    {
+      "name": "Arora Derya New / Derya Pro",
+      "cat": "elektrikli",
+      "tag": "3 Teker",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Geniş yolcu koltuklu, MP3/Bluetooth donanımlı 3 teker elektrikli."
+    },
+    {
+      "name": "Arora Derya Pro Kabinli",
+      "cat": "elektrikli",
+      "tag": "Kabinli 3 Teker",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Yağmur ve rüzgardan koruyan üstü kapalı kabinli 3 teker."
+    },
+    {
+      "name": "Arora Navara New / Navara New X",
+      "cat": "elektrikli",
+      "tag": "3 Teker",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Yüksek taşıma kapasiteli, uzun menzilli bireysel/ticari 3 teker."
+    },
+    {
+      "name": "Arora Mini Cargo Pro",
+      "cat": "elektrikli",
+      "tag": "Yük 3 Teker",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Esnaf ve bahçe işleri için kasalı 3 tekerlekli taşıma aracı."
+    },
+    {
+      "name": "Arora Felix New / Mini Felix",
+      "cat": "elektrikli",
+      "tag": "3 Teker Moped",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "1000W-1500W güçlü elektrikli 3 teker moped serisi."
+    },
+    {
+      "name": "Arora ZR4",
+      "cat": "elektrikli",
+      "tag": "E-Scooter",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "1000W motor, NFC kartla çalıştırma ve Bluetooth destekli."
+    },
+    {
+      "name": "Arora ZR5",
+      "cat": "elektrikli",
+      "tag": "Grafen Akü",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Uzun ömürlü grafen akülü ve hızlı şarjlı modern elektrikli."
+    },
+    {
+      "name": "Arora ZR7",
+      "cat": "elektrikli",
+      "tag": "3000W · 70 km/s",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "72V 35Ah grafen akü, CBS disk fren, 3 vites kademeli güçlü elektrikli."
+    },
+    {
+      "name": "Arora Fırtına 50 CUB",
+      "cat": "cub",
+      "tag": "B Ehliyet CUB",
+      "condition": "Sıfır & 2. El",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Yarı otomatik vites, çok düşük yakıt tüketimi, köy ve şehir dostu."
+    },
+    {
+      "name": "Arora Smart 50 CUB",
+      "cat": "cub",
+      "tag": "B Ehliyet CUB",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "B ehliyetle sürülebilen, pratik ve ekonomik yarı otomatik CUB."
+    },
+    {
+      "name": "Arora Smart 100 CUB",
+      "cat": "cub",
+      "tag": "100 cc CUB",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Yokuşlarda rahat çeken, dayanıklı 100 cc yarı otomatik CUB."
+    },
+    {
+      "name": "Arora Jaguar 125",
+      "cat": "cross",
+      "tag": "125 cc",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Stokta",
+      "info": "Yüksek şasi, arazi ve köy yollarına dayanıklı yapı."
+    },
+    {
+      "name": "Arora Jaguar 200",
+      "cat": "cross",
+      "tag": "200 cc",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Zorlu yollar ve yüksek tork arayanlar için 200 cc."
+    },
+    {
+      "name": "Arora CR 250",
+      "cat": "cross",
+      "tag": "250 cc Cross",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Off-road süspansiyonlu, arazi sürüşüne hazır 250 cc cross."
+    },
+    {
+      "name": "Arora CP 250",
+      "cat": "cross",
+      "tag": "250 cc Chopper",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Alçak sele, krom detaylar ve klasik chopper sürüş keyfi."
+    },
+    {
+      "name": "Arora Hunter 300 T3",
+      "cat": "atv",
+      "tag": "T3 ATV",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "176 cc otomatik + geri vites, arazi ve bahçe işlerine uygun ATV."
+    },
+    {
+      "name": "Arora Hector 450 T3",
+      "cat": "atv",
+      "tag": "T3 ATV",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "271 cc su soğutmalı, 23 HP güçlü otomatik CVT arazi ATV'si."
+    },
+    {
+      "name": "Arora Landforce 650",
+      "cat": "atv",
+      "tag": "650 ATV · Vinçli",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "580 cc, 41 HP, 1500 kg vinçli üst segment profesyonel ATV."
+    },
+    {
+      "name": "Arora Polo Farm / New",
+      "cat": "atv",
+      "tag": "4 Teker Elektrikli",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "2000W motorlu, dengeli 4 tekerlekli elektrikli taşıma aracı."
+    },
+    {
+      "name": "Arora Golf 01",
+      "cat": "atv",
+      "tag": "4 Teker 3000W",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "3000W güçlü motorlu 4 tekerlekli elektrikli araç."
+    },
+    {
+      "name": "Arora Nostalgia / Galaxy",
+      "cat": "atv",
+      "tag": "4 Teker Elektrikli",
+      "condition": "Sıfır",
+      "price": "",
+      "stock": "Sipariş / Stok",
+      "info": "Şehir içi ve tesis kullanımı için 4 tekerlekli elektrikli modeller."
+    }
+  ]
+}

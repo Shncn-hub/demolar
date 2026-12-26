@@ -244,6 +244,17 @@
       border: 1px solid rgba(239,68,68,0.3); padding: 2px 7px; border-radius: 999px; white-space: nowrap;
     }
     .cat-item p { font-size: 12.2px; color: var(--muted); line-height: 1.4; }
+    .cat-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
+    .cat-cond {
+      font-size: 10.8px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc;
+    }
+    .cat-cond.used {
+      background: rgba(250, 204, 21, 0.16); border-color: rgba(250, 204, 21, 0.45); color: #fde047;
+    }
+    .cat-price {
+      font-size: 15px; font-weight: 800; color: #86efac; letter-spacing: -0.2px;
+    }
     .cat-wa-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35);
@@ -490,12 +501,13 @@
               <button type="button" class="cat-tab" data-cat="cub" onclick="filterCat('cub', this)">CUB</button>
               <button type="button" class="cat-tab" data-cat="cross" onclick="filterCat('cross', this)">Cross &amp; Chopper</button>
               <button type="button" class="cat-tab" data-cat="atv" onclick="filterCat('atv', this)">ATV &amp; 4 Teker</button>
+              <button type="button" class="cat-tab" data-cat="ikinci_el" onclick="filterCat('ikinci_el', this)">🔄 2. El Stok</button>
             </div>
             <input type="text" class="model-search" id="modelSearch" placeholder="Model ara... (örn: Beatrix, Derya, ZR7)" oninput="renderCatalog()" />
           </div>
 
           <div class="catalog-grid" id="catalogGrid"></div>
-          <p class="drawer-note">Listede gördüğün tüm Arora modellerini sıfır sipariş veya güncel mağaza stoğumuzdan (sıfır / 2. el) tek tıkla sorabilirsin.</p>
+          <p class="drawer-note" id="drawerMetaNote">Listede gördüğün tüm Arora modellerini sıfır sipariş veya güncel mağaza stoğumuzdan (sıfır / 2. el) tek tıkla sorabilirsin.</p>
         </div>
       </div>
     </div>
@@ -610,73 +622,46 @@
       window.open("https://wa.me/905437164958?text=" + encodeURIComponent(msg), "_blank", "noopener");
     }
 
-    const ARORA_MODELS = [
-      // Scooter & Maxi-Scooter
-      { name: "Arora Cappuccino 50 / Pro 50 / S50", cat: "scooter", tag: "B Ehliyet", info: "Retro kasa, 50 cc, sigorta/vergi avantajlı şehir içi scooter." },
-      { name: "Arora Cappuccino 125 / Pro 125 / S125", cat: "scooter", tag: "125 cc", info: "Akıllı anahtar, güçlü 125 cc motor ve şık klasik tasarım." },
-      { name: "Arora Mojito 50", cat: "scooter", tag: "B Ehliyet", info: "Kompakt, hafif ve şehir içi pratik 50 cc scooter." },
-      { name: "Arora Mojito Pro / Pro S 125", cat: "scooter", tag: "125 cc", info: "Loncin motor altyapılı, seri ve ekonomik 125 cc scooter." },
-      { name: "Arora Safari Pro 125", cat: "scooter", tag: "125 cc", info: "Sağlam şasi, yüksek tork ve günlük kullanıma uygun kasa." },
-      { name: "Arora Freedom 50", cat: "scooter", tag: "B Ehliyet", info: "Az yakan, pratik ve uygun maliyetli 50 cc şehir scooterı." },
-      { name: "Arora Freedom 125", cat: "scooter", tag: "125 cc", info: "92 kg hafif gövde, CBS fren ve seri şehir performansı." },
-      { name: "Arora Quantum 125", cat: "scooter", tag: "125 cc", info: "Modern kasa, CBS fren, USB / Type-C girişli scooter." },
-      { name: "Arora GT 125", cat: "scooter", tag: "Su Soğutmalı", info: "11 HP su soğutmalı motor, 12 L depo, ön-arka disk CBS fren." },
-      { name: "Arora Beatrix 150", cat: "scooter", tag: "150 cc Maxi", info: "Loncin motorlu, sportif maxi-scooter duruşu ve yüksek donanım." },
-      { name: "Arora Max-T Easy 125", cat: "scooter", tag: "125 cc Maxi", info: "Geniş seleli, konforlu otomatik CVT maxi-scooter." },
-      { name: "Arora Max-T New 150", cat: "scooter", tag: "150 cc Maxi", info: "15.8 HP güçlü motor, seri ivmelenme ve rahat sürüş." },
-      { name: "Arora ADV 180", cat: "scooter", tag: "ADV Scooter", info: "Macera tarzı yüksek şasi, bozuk yol ve şehir uyumu." },
-      { name: "Arora Max Pro 250 / Max S 250", cat: "scooter", tag: "250 cc Maxi", info: "Uzun yol konforlu, yüksek hacimli güçlü maxi-scooter." },
-
-      // Touring & Naked
-      { name: "Arora CG 50", cat: "touring", tag: "B Ehliyet", info: "Klasik sağlam CG kasası, ekonomik yakıt ve kolay bakım." },
-      { name: "Arora MT 125", cat: "touring", tag: "125 cc Naked", info: "Keskin spor çizgiler, disk fren ve dijital gösterge." },
-      { name: "Arora AR 125", cat: "touring", tag: "125 cc", info: "Günlük işe gidiş gelişe uygun vitesli commuter motosiklet." },
-      { name: "Arora ARS 200", cat: "touring", tag: "200 cc", info: "Güçlü 200 cc motor, dinamik sürüş ve sağlam gövde." },
-      { name: "Arora AR 250 / AR 251", cat: "touring", tag: "250 cc", info: "Şehir içi ve ilçeler arası yolculuk için güçlü 250 cc." },
-      { name: "Arora CK 250", cat: "touring", tag: "250 cc", info: "Sportif duruş ve performans odaklı 250 cc motosiklet." },
-      { name: "Arora GS 525", cat: "touring", tag: "Touring ABS", info: "3'lü alüminyum çanta setli, ABS'li uzun yol touring modeli." },
-
-      // 3 Teker & Elektrikli
-      { name: "Arora Rüzgar New / Rüzgar Pro", cat: "elektrikli", tag: "3 Teker", info: "650W motor, ileri-geri vites, kilitli arka sepet, adrese teslim." },
-      { name: "Arora Derya New / Derya Pro", cat: "elektrikli", tag: "3 Teker", info: "Geniş yolcu koltuklu, MP3/Bluetooth donanımlı 3 teker elektrikli." },
-      { name: "Arora Derya Pro Kabinli", cat: "elektrikli", tag: "Kabinli 3 Teker", info: "Yağmur ve rüzgardan koruyan üstü kapalı kabinli 3 teker." },
-      { name: "Arora Navara New / Navara New X", cat: "elektrikli", tag: "3 Teker", info: "Yüksek taşıma kapasiteli, uzun menzilli bireysel/ticari 3 teker." },
-      { name: "Arora Mini Cargo Pro", cat: "elektrikli", tag: "Yük 3 Teker", info: "Esnaf ve bahçe işleri için kasalı 3 tekerlekli taşıma aracı." },
-      { name: "Arora Felix New / Mini Felix", cat: "elektrikli", tag: "3 Teker Moped", info: "1000W-1500W güçlü elektrikli 3 teker moped serisi." },
-      { name: "Arora ZR4", cat: "elektrikli", tag: "E-Scooter", info: "1000W motor, NFC kartla çalıştırma ve Bluetooth destekli." },
-      { name: "Arora ZR5", cat: "elektrikli", tag: "Grafen Akü", info: "Uzun ömürlü grafen akülü ve hızlı şarjlı modern elektrikli." },
-      { name: "Arora ZR7", cat: "elektrikli", tag: "3000W · 70 km/s", info: "72V 35Ah grafen akü, CBS disk fren, 3 vites kademeli güçlü elektrikli." },
-
-      // CUB
-      { name: "Arora Fırtına 50 CUB", cat: "cub", tag: "B Ehliyet CUB", info: "Yarı otomatik vites, çok düşük yakıt tüketimi, köy ve şehir dostu." },
-      { name: "Arora Smart 50 CUB", cat: "cub", tag: "B Ehliyet CUB", info: "B ehliyetle sürülebilen, pratik ve ekonomik yarı otomatik CUB." },
-      { name: "Arora Smart 100 CUB", cat: "cub", tag: "100 cc CUB", info: "Yokuşlarda rahat çeken, dayanıklı 100 cc yarı otomatik CUB." },
-
-      // Cross & Chopper
-      { name: "Arora Jaguar 125", cat: "cross", tag: "125 cc", info: "Yüksek şasi, arazi ve köy yollarına dayanıklı yapı." },
-      { name: "Arora Jaguar 200", cat: "cross", tag: "200 cc", info: "Zorlu yollar ve yüksek tork arayanlar için 200 cc." },
-      { name: "Arora CR 250", cat: "cross", tag: "250 cc Cross", info: "Off-road süspansiyonlu, arazi sürüşüne hazır 250 cc cross." },
-      { name: "Arora CP 250", cat: "cross", tag: "250 cc Chopper", info: "Alçak sele, krom detaylar ve klasik chopper sürüş keyfi." },
-
-      // ATV & 4 Teker
-      { name: "Arora Hunter 300 T3", cat: "atv", tag: "T3 ATV", info: "176 cc otomatik + geri vites, arazi ve bahçe işlerine uygun ATV." },
-      { name: "Arora Hector 450 T3", cat: "atv", tag: "T3 ATV", info: "271 cc su soğutmalı, 23 HP güçlü otomatik CVT arazi ATV'si." },
-      { name: "Arora Landforce 650", cat: "atv", tag: "650 ATV · Vinçli", info: "580 cc, 41 HP, 1500 kg vinçli üst segment profesyonel ATV." },
-      { name: "Arora Polo Farm / New", cat: "atv", tag: "4 Teker Elektrikli", info: "2000W motorlu, dengeli 4 tekerlekli elektrikli taşıma aracı." },
-      { name: "Arora Golf 01", cat: "atv", tag: "4 Teker 3000W", info: "3000W güçlü motorlu 4 tekerlekli elektrikli araç." },
-      { name: "Arora Nostalgia / Galaxy", cat: "atv", tag: "4 Teker Elektrikli", info: "Şehir içi ve tesis kullanımı için 4 tekerlekli elektrikli modeller." }
+    let ARORA_MODELS = [
+      { name: "Arora Cappuccino 50 / Pro 50 / S50", cat: "scooter", tag: "B Ehliyet", condition: "Sıfır & 2. El", price: "", stock: "Stokta", info: "Retro kasa, 50 cc, sigorta/vergi avantajlı şehir içi scooter." },
+      { name: "Arora Cappuccino 125 / Pro 125 / S125", cat: "scooter", tag: "125 cc", condition: "Sıfır & 2. El", price: "", stock: "Stokta", info: "Akıllı anahtar, güçlü 125 cc motor ve şık klasik tasarım." },
+      { name: "Arora Rüzgar New / Rüzgar Pro", cat: "elektrikli", tag: "3 Teker", condition: "Sıfır & 2. El", price: "", stock: "Stokta", info: "650W motor, ileri-geri vites, kilitli arka sepet, adrese teslim." },
+      { name: "Arora MT 125", cat: "touring", tag: "125 cc Naked", condition: "Sıfır & 2. El", price: "", stock: "Stokta", info: "Keskin spor çizgiler, disk fren ve dijital gösterge." },
+      { name: "Arora GS 525", cat: "touring", tag: "Touring ABS", condition: "Sıfır", price: "", stock: "Sipariş / Stok", info: "3'lü alüminyum çanta setli, ABS'li uzun yol touring modeli." }
     ];
 
     let activeCat = 'all';
+    let catalogLoaded = false;
 
-    function toggleDrawer() {
+    async function loadCatalogData() {
+      if (catalogLoaded) return;
+      try {
+        const res = await fetch(`./data/arora_modeller.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.models) && data.models.length) {
+            ARORA_MODELS = data.models;
+            catalogLoaded = true;
+            const note = document.getElementById('drawerMetaNote');
+            if (note && data.updated_at) {
+              note.textContent = `Toplam ${data.models.length} model listeleniyor • Son liste güncellemesi: ${data.updated_at} • Güncel stok, takas ve taksit için WhatsApp'tan anında sorabilirsin.`;
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to embedded list if opened offline
+      }
+    }
+
+    async function toggleDrawer() {
       const wrap = document.getElementById('aroraDrawer');
       const btn = document.getElementById('drawerBtn');
       const lbl = document.getElementById('drawerLbl');
       const isOpen = wrap.classList.toggle('open');
       btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       lbl.textContent = isOpen ? 'Listeyi Kapat' : 'Listeyi Aç';
-      if (isOpen && !document.getElementById('catalogGrid').children.length) {
+      if (isOpen) {
+        await loadCatalogData();
         renderCatalog();
       }
     }
@@ -691,31 +676,47 @@
     function renderCatalog() {
       const q = (document.getElementById('modelSearch').value || '').toLocaleLowerCase('tr-TR').trim();
       const filtered = ARORA_MODELS.filter(m => {
-        const matchCat = activeCat === 'all' || m.cat === activeCat;
-        const matchQ = !q || m.name.toLocaleLowerCase('tr-TR').includes(q) || m.info.toLocaleLowerCase('tr-TR').includes(q) || m.tag.toLocaleLowerCase('tr-TR').includes(q);
+        const condLow = (m.condition || '').toLocaleLowerCase('tr-TR');
+        const matchCat = activeCat === 'all'
+          ? true
+          : (activeCat === 'ikinci_el' ? condLow.includes('2. el') || condLow.includes('ikinci') : m.cat === activeCat);
+        const matchQ = !q
+          || (m.name || '').toLocaleLowerCase('tr-TR').includes(q)
+          || (m.info || '').toLocaleLowerCase('tr-TR').includes(q)
+          || (m.tag || '').toLocaleLowerCase('tr-TR').includes(q)
+          || (m.price || '').toLocaleLowerCase('tr-TR').includes(q);
         return matchCat && matchQ;
       });
       const grid = document.getElementById('catalogGrid');
       if (!filtered.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px;color:#94a3b8;font-size:13.5px;">Aradığın isimde model bulunamadı. WhatsApp üzerinden direkt sorabilirsin.</div>';
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px;color:#94a3b8;font-size:13.5px;">Aradığın kriterde model bulunamadı. WhatsApp üzerinden direkt sorabilirsin.</div>';
         return;
       }
       grid.innerHTML = filtered.map(m => {
-        const waText = encodeURIComponent(`Merhaba, Ceylan Motor web sitenizden yazıyorum.\n${m.name} için güncel sıfır / 2. el stok ve fiyat bilgisi alabilir miyim?`);
+        const cond = m.condition || 'Sıfır';
+        const isUsed = cond.toLocaleLowerCase('tr-TR').includes('2. el');
+        const priceHtml = m.price ? `<span class="cat-price">${m.price}</span>` : '';
+        const waText = encodeURIComponent(`Merhaba, Ceylan Motor web sitenizden yazıyorum.\n${m.name} (${cond})${m.price ? ' - ' + m.price : ''} için güncel stok, taksit ve takas bilgisi alabilir miyim?`);
         return `
           <div class="cat-item">
             <div>
               <div class="cat-item-top">
                 <h4>${m.name}</h4>
-                <span class="cat-badge">${m.tag}</span>
+                <span class="cat-badge">${m.tag || 'Arora'}</span>
               </div>
-              <p style="margin-top:5px;">${m.info}</p>
+              <div class="cat-meta-row">
+                <span class="cat-cond ${isUsed ? 'used' : ''}">${cond}${m.stock ? ' · ' + m.stock : ''}</span>
+                ${priceHtml}
+              </div>
+              <p style="margin-top:6px;">${m.info || ''}</p>
             </div>
-            <a class="cat-wa-btn" href="https://wa.me/905437164958?text=${waText}" target="_blank" rel="noopener">💬 Sıfır / 2. El Fiyat Sor</a>
+            <a class="cat-wa-btn" href="https://wa.me/905437164958?text=${waText}" target="_blank" rel="noopener">💬 ${m.price ? 'Hemen Bilgi Al / Ayırt' : 'Sıfır / 2. El Fiyat Sor'}</a>
           </div>
         `;
       }).join('');
     }
+    // Preload JSON quietly in background
+    loadCatalogData();
   </script>
 </body>
 </html>
