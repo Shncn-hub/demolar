@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceylan Telekom | Turkcell &amp; Vodafone Yetkili İletişim Merkezi | Kuyucak</title>
+  <meta name="description" content="Kuyucak Ceylan Telekom (Ceylan İletişim). Turkcell ve Vodafone yetkili işlemleri, yeni hat, numara taşıma, fatura, sıfır cep telefonları, ev interneti ve telefon aksesuarları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070c16;
+      --surface: #0f172a;
+      --surface-2: #17233a;
+      --cyan: #06b6d4;
+      --blue: #2563eb;
+      --yellow: #facc15;
+      --red: #ef4444;
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 66px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    .top-strip {
+      background: #0a1120; border-bottom: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); padding: 8px 0;
+    }
+    .top-strip-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .switch-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .sw-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px;
+      text-decoration: none; font-size: 12px; font-weight: 700; border: 1px solid var(--border);
+      color: #e2e8f0; background: rgba(255,255,255,0.04); transition: all 0.2s;
+    }
+    .sw-btn:hover { background: rgba(255,255,255,0.12); }
+    .sw-btn.motor { border-color: rgba(239,68,68,0.45); color: #fca5a5; background: rgba(239,68,68,0.12); }
+
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 12, 22, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #fff; font-weight: 800; font-size: 18px; display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.3);
+    }
+    .brand-text strong { display: block; font-size: 17px; font-weight: 800; line-height: 1.15; }
+    .brand-text span { font-size: 12px; color: #67e8f9; font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; font-family: inherit;
+    }
+    .btn-cyan { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #fff; }
+    .btn-cyan:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-wa { background: var(--green); color: #052e16; }
+    .btn-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+    .btn-outline:hover { background: rgba(255,255,255,0.06); }
+
+    .hero {
+      padding: 54px 0 52px;
+      background:
+        radial-gradient(640px 350px at 84% 12%, rgba(6, 182, 212, 0.2), transparent 70%),
+        radial-gradient(460px 280px at 10% 85%, rgba(37, 99, 235, 0.16), transparent 70%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; align-items: center; }
+    .op-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .op-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800;
+    }
+    .op-pill.tcell { background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45); color: #fde047; }
+    .op-pill.voda { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .op-pill.net { background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(34, 211, 238, 0.4); color: #67e8f9; }
+
+    h1 {
+      font-size: clamp(30px, 4.3vw, 48px); line-height: 1.12; font-weight: 800;
+      letter-spacing: -1px; margin-bottom: 16px;
+    }
+    h1 span { color: #38bdf8; }
+    .hero-desc { color: var(--muted); font-size: 16px; margin-bottom: 24px; max-width: 550px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .stat strong { display: block; font-size: 19px; font-weight: 800; }
+    .stat span { font-size: 12.5px; color: var(--muted); }
+
+    .quote-card {
+      background: var(--surface); border: 1px solid rgba(6, 182, 212, 0.34);
+      border-radius: 20px; padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.52);
+    }
+    .quote-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .quote-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block; font-size: 11.5px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 14px; font-family: inherit;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--cyan); }
+    .tip-box {
+      background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 10px; padding: 10px 13px; margin: 14px 0 16px;
+      font-size: 12.5px; color: #bae6fd;
+    }
+
+    section { padding: 56px 0; }
+    .alt-bg { background: rgba(255,255,255,0.018); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 30px; }
+    .eyebrow { font-size: 12px; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .sec-head h2 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; letter-spacing: -0.6px; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 650px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .srv-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .srv-card:hover { transform: translateY(-3px); border-color: rgba(34, 211, 238, 0.45); }
+    .srv-card .ico { font-size: 28px; margin-bottom: 10px; display: block; }
+    .srv-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .srv-card p { font-size: 13.8px; color: var(--muted); }
+
+    .media-placeholder {
+      background: linear-gradient(135deg, rgba(6,182,212,0.08), rgba(37,99,235,0.06));
+      border: 1px dashed rgba(34, 211, 238, 0.45);
+      border-radius: 18px; padding: 28px; text-align: center; color: #cbd5e1;
+    }
+    .media-placeholder strong { display: block; font-size: 17px; color: #fff; margin-bottom: 6px; }
+    .media-placeholder p { font-size: 14px; color: var(--muted); max-width: 560px; margin: 0 auto; }
+
+    .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: stretch; }
+    .info-cards { display: grid; gap: 12px; }
+    .info-row {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: 14px;
+    }
+    .info-row strong { display: block; font-size: 12.5px; color: #67e8f9; margin-bottom: 2px; }
+    .info-row a { color: var(--text); text-decoration: none; font-weight: 700; }
+    .map-box {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+      min-height: 310px; background: var(--surface); display: flex; flex-direction: column;
+    }
+    .map-box iframe { width: 100%; flex: 1; min-height: 260px; border: 0; }
+    .map-footer {
+      padding: 12px 16px; background: var(--surface-2);
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 24px 0 18px; text-align: center; color: var(--muted); font-size: 13px; }
+    footer a { color: #fca5a5; text-decoration: none; font-weight: 700; }
+
+    .floating-wa {
+      position: fixed; right: 22px; bottom: 22px; z-index: 55;
+      background: var(--green); color: #052e16; font-weight: 800;
+      padding: 13px 20px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.35); display: inline-flex; align-items: center; gap: 8px; font-size: 14px;
+    }
+    .mobile-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(7, 12, 22, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 14px; display: none; gap: 10px;
+    }
+    .mobile-bar a { flex: 1; padding: 12px 10px; font-size: 14px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .floating-wa { display: none; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="switch-links">
+        <a href="./index.html" class="sw-btn">← Ana Ekran</a>
+        <a href="./motor.html" class="sw-btn motor">🏍️ Ceylan Motor'a Geç</a>
+      </div>
+      <span>☎️ Mağaza Telefon: <strong style="color:#67e8f9;">0256 371 25 64</strong></span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="./telekom.html" class="brand">
+        <div class="brand-mark">CT</div>
+        <div class="brand-text">
+          <strong>Ceylan Telekom</strong>
+          <span>Turkcell &amp; Vodafone Yetkili Nokta • Kuyucak</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#hizmetler">Hizmetlerimiz</a>
+        <a href="#magaza">Mağaza</a>
+        <a href="#iletisim">Adres &amp; Harita</a>
+        <a href="tel:+902563712564" class="btn btn-cyan">☎️ 0256 371 25 64</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="op-pills">
+          <span class="op-pill tcell">TURKCELL</span>
+          <span class="op-pill voda">VODAFONE</span>
+          <span class="op-pill net">EV İNTERNETİ</span>
+        </div>
+        <h1>Kuyucak'ta <span>Telefon, Hat ve İletişim</span> Çözümleri</h1>
+        <p class="hero-desc">
+          Ceylan Telekom (Ceylan İletişim) olarak Turkcell ve Vodafone tüm abonelik işlemleriniz, numara taşıma, fatura ödeme, sıfır cep telefonları, ev interneti başvurusu ve telefon aksesuarlarınız için Kuyucak merkezdeyiz.
+        </p>
+        <div class="hero-cta">
+          <a href="#bilgi" class="btn btn-wa">💬 WhatsApp'tan Bilgi Al</a>
+          <a href="tel:+902563712564" class="btn btn-outline">☎️ Ara: 0256 371 25 64</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>2 Büyük Operatör</strong><span>Turkcell &amp; Vodafone</span></div>
+          <div class="stat"><strong>Hızlı İşlem</strong><span>Hat, Fatura, Taşıma</span></div>
+          <div class="stat"><strong>Telefon &amp; Aksesuar</strong><span>Sıfır Cihaz &amp; Koruma</span></div>
+        </div>
+      </div>
+
+      <div class="quote-card" id="bilgi">
+        <h3>WhatsApp Hızlı İşlem &amp; Fiyat Sor</h3>
+        <p class="sub">İhtiyacınız olan işlemi seçin, mağazamıza gelmeden güncel kampanya ve stok bilgisini alın.</p>
+        <div class="field">
+          <label>Hangi İşlem İçin Yazıyorsunuz?</label>
+          <select id="tItem">
+            <option value="Turkcell Yeni Hat / Numara Taşıma / Tarife">🟡 Turkcell Hat / Numara Taşıma / Tarife</option>
+            <option value="Vodafone Yeni Hat / Numara Taşıma / Tarife">🔴 Vodafone Hat / Numara Taşıma / Tarife</option>
+            <option value="Sıfır veya 2. El Cep Telefonu Fiyatı">📱 Sıfır / 2. El Cep Telefonu Fiyatı</option>
+            <option value="Ev İnterneti (Naznet / Fiber) Başvurusu">🌐 Ev İnterneti Başvurusu</option>
+            <option value="Kılıf, Kırılmaz Cam, Şarj & Aksesuar">🔌 Kılıf, Kırılmaz Cam &amp; Aksesuar</option>
+            <option value="Fatura / TL / Sim Kart Değişimi">💳 Fatura / TL / SIM Kart İşlemi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Kısa Not veya Telefon Modeli (İsteğe Bağlı)</label>
+          <input type="text" id="tNote" placeholder="Örn: Samsung / iPhone kılıf, numara taşıma tarifeleri" />
+        </div>
+        <div class="tip-box">
+          📍 <strong>Kuyucak Merkez:</strong> Fatih Mah., İsmet İnönü Cd. üzerindeki mağazamızda tüm işlemleriniz dakikalar içinde tamamlanır.
+        </div>
+        <button class="btn btn-wa" style="width:100%" onclick="sendTelekomWa()">
+          💬 WhatsApp'tan Hemen Sor
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="hizmetler" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Ceylan Telekom Hizmetleri</div>
+        <h2>Tek Mağazada Tüm İletişim İşlemleri</h2>
+        <p>Sıra beklemeden, güler yüzlü destekle tüm operatör ve cihaz ihtiyaçlarınız için yanınızdayız.</p>
+      </div>
+      <div class="grid-3">
+        <div class="srv-card">
+          <span class="ico">🟡</span>
+          <h3>Turkcell Yetkili İşlemler</h3>
+          <p>Yeni hat açılışı, numara taşıma, faturalı ve hazır kart paketleri, SIM kart yenileme ve güncel kampanyalar.</p>
+        </div>
+        <div class="srv-card">
+          <span class="ico">🔴</span>
+          <h3>Vodafone Yetkili İşlemler</h3>
+          <p>Vodafone hat taşıma, avantajlı Red ve faturasız tarifeler, fatura ödeme ve abonelik işlemleri.</p>
+        </div>
+        <div class="srv-card">
+          <span class="ico">📱</span>
+          <h3>Sıfır &amp; Güvenilir Cep Telefonları</h3>
+          <p>Güncel akıllı telefon modelleri, kurulum desteği ve eski cihazınızdan yeni telefona güvenli rehber/fotoğraf aktarımı.</p>
+        </div>
+        <div class="srv-card">
+          <span class="ico">🌐</span>
+          <h3>Ev İnterneti Başvurusu</h3>
+          <p>Kuyucak ve çevresinde yüksek hızlı ev interneti (Naznet ve operatör çözümleri) için altyapı sorgulama ve başvuru.</p>
+        </div>
+        <div class="srv-card">
+          <span class="ico">🛡️</span>
+          <h3>Orijinal Aksesuar &amp; Koruma</h3>
+          <p>Hızlı şarj adaptörleri, dayanıklı kablolar, bluetooth kulaklıklar, şık kılıflar ve tam kaplayan kırılmaz ekran koruyucular.</p>
+        </div>
+        <div class="srv-card">
+          <span class="ico">💳</span>
+          <h3>Fatura, TL &amp; Hızlı Destek</h3>
+          <p>GSM ve sabit fatura ödemeleri, TL yükleme, e-Devlet/uygulama kurulumu ve telefon kullanım desteği.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="magaza">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Kuyucak Mağaza &amp; Video</div>
+        <h2>Mağazamızdan Kareler</h2>
+        <p>Fatih Mahallesi İsmet İnönü Caddesi üzerindeki Ceylan Telekom mağazamızın gerçek fotoğraf ve videoları.</p>
+      </div>
+      <div class="media-placeholder">
+        <strong>📸🎬 Mağaza Fotoğraf ve Videoları Hazırlanıyor</strong>
+        <p>Mağaza içi gerçek fotoğraf ve tanıtım videoları yüklendiğinde bu alan canlı galeri ve video oynatıcıya dönüşecektir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">İletişim &amp; Konum</div>
+        <h2>Ceylan Telekom Mağazamıza Bekleriz</h2>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="info-cards">
+            <div class="info-row">
+              <span style="font-size:20px;">📍</span>
+              <div><strong>Mağaza Adresi</strong>Fatih Mah., İsmet İnönü Cd. No:61, 09930 Kuyucak / Aydın</div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">☎️</span>
+              <div><strong>Sabit Telefon</strong><a href="tel:+902563712564">0256 371 25 64</a></div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">💬</span>
+              <div><strong>WhatsApp İletişim</strong><a href="tel:+905437164958">0543 716 49 58</a></div>
+            </div>
+            <div class="info-row">
+              <span style="font-size:20px;">🏍️</span>
+              <div><strong>Diğer Şubemiz</strong><a href="./motor.html" style="color:#fca5a5;">Ceylan Motor (Arora Yetkili Bayi) Sayfasına Git →</a></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <a href="tel:+902563712564" class="btn btn-cyan" style="flex:1;">☎️ Hemen Ara</a>
+            <a href="https://wa.me/905437164958?text=Merhaba%2C%20Ceylan%20Telekom%20web%20sitenizden%20yaz%C4%B1yorum." target="_blank" rel="noopener" class="btn btn-wa" style="flex:1;">💬 WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            title="Ceylan Telekom Kuyucak Harita"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Ceylan+Telekom+Kuyucak+Ayd%C4%B1n&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+          <div class="map-footer">
+            <span style="color:var(--muted);">Fatih Mah., İsmet İnönü Cd. • Kuyucak</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Ceylan+Telekom+Kuyucak+Ayd%C4%B1n" target="_blank" rel="noopener" class="btn btn-cyan" style="padding:8px 14px; font-size:13px;">📍 Yol Tarifi Al</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 Ceylan Telekom (Turkcell &amp; Vodafone Yetkili Nokta) • Kuyucak / Aydın • <a href="./index.html">Ana Ekran</a> • <a href="./motor.html">Ceylan Motor</a>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/905437164958?text=Merhaba%2C%20Ceylan%20Telekom%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="floating-wa">💬 WhatsApp Bilgi</a>
+
+  <div class="mobile-bar">
+    <a href="tel:+902563712564" class="btn btn-cyan">☎️ Hemen Ara</a>
+    <a href="https://wa.me/905437164958?text=Merhaba%2C%20Ceylan%20Telekom%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+  </div>
+
+  <script>
+    function sendTelekomWa() {
+      const item = document.getElementById('tItem').value;
+      const note = document.getElementById('tNote').value.trim();
+      let msg = `Merhaba, Ceylan Telekom web sitenizden yazıyorum.\nİşlem: ${item}`;
+      if (note) msg += `\nDetay: ${note}`;
+      msg += `\nBilgi alabilir miyim?`;
+      window.open("https://wa.me/905437164958?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>

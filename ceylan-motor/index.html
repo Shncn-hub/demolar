@@ -3,469 +3,428 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ceylan Motor (Arora Bayi) & Ceylan Telekom | Kuyucak / Aydın</title>
-  <meta name="description" content="Kuyucak Ceylan Motor Arora Fabrika Satış Mağazası ve Ceylan Telekom. Sıfır Arora motosiklet, Cappuccino, MT125, GS 525, Rüzgar elektrikli 3 teker bisiklet, yetkili servis, Turkcell ve Vodafone." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Ceylan Motor (Arora Bayi) &amp; Ceylan Telekom | Kuyucak / Aydın</title>
+  <meta name="description" content="Kuyucak Ceylan Motor Arora Fabrika Satış Mağazası ve Ceylan Telekom (Turkcell & Vodafone Yetkili Satış Noktası). Motosiklet, elektrikli 3 teker, cep telefonu, hat ve iletişim çözümleri tek çatı altında." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #090b10;
-      --surface: #121620;
-      --surface-2: #1a2030;
-      --red: #ef4444;
-      --red-dark: #b91c1c;
-      --cyan: #22d3ee;
-      --green: #22c55e;
+      --bg: #07090e;
+      --surface: #111622;
+      --border: rgba(255, 255, 255, 0.1);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
+      --motor: #ef4444;
+      --motor-deep: #991b1b;
+      --telekom: #06b6d4;
+      --telekom-blue: #2563eb;
+      --green: #22c55e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
+    html, body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 66px;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
     }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    .top-strip {
-      background: #0d1018; border-bottom: 1px solid var(--border);
-      font-size: 13px; color: var(--muted); padding: 8px 0;
-    }
-    .top-strip-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-    .top-strip strong { color: #fca5a5; }
-
-    nav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(9, 11, 16, 0.92); backdrop-filter: blur(12px);
+    /* Top Brand Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 9, 14, 0.88);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-    .brand-mark {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--red), var(--red-dark));
-      color: #fff; font-weight: 800; font-size: 18px; display: grid; place-items: center;
-      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
+    .topbar-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand-text strong { display: block; font-size: 17px; font-weight: 800; line-height: 1.15; }
-    .brand-text span { font-size: 12px; color: var(--muted); font-weight: 600; }
-
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--text); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
-      text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; font-family: inherit;
+    .brand {
+      display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text);
     }
-    .btn-red { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; }
-    .btn-red:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-wa { background: var(--green); color: #052e16; }
-    .btn-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
-    .btn-outline:hover { background: rgba(255,255,255,0.06); }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--motor), var(--telekom-blue));
+      display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+    }
+    .brand-txt strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand-txt span { font-size: 12px; color: var(--muted); font-weight: 600; }
 
-    /* Hero */
-    .hero {
-      padding: 62px 0 56px;
+    .top-quick { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .top-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; text-decoration: none;
+      font-size: 13px; font-weight: 700; transition: all 0.2s;
+      border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.04);
+    }
+    .top-chip:hover { background: rgba(255,255,255,0.1); }
+    .top-chip.wa { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.4); color: #86efac; }
+
+    /* Main Split Choice Stage */
+    .portal-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 26px 20px 30px;
+    }
+    .portal-intro {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .portal-intro .loc-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 10px;
+    }
+    .portal-intro h1 {
+      font-size: clamp(24px, 3.4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 6px;
+    }
+    .portal-intro p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .portal-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 490px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .portal-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Motor Card */
+    .card-motor {
       background:
-        radial-gradient(640px 350px at 84% 12%, rgba(239, 68, 68, 0.16), transparent 70%),
-        radial-gradient(500px 300px at 12% 85%, rgba(34, 211, 238, 0.10), transparent 70%);
+        radial-gradient(520px 300px at 85% 15%, rgba(239, 68, 68, 0.28), transparent 68%),
+        radial-gradient(400px 260px at 10% 90%, rgba(185, 28, 28, 0.18), transparent 70%),
+        linear-gradient(155deg, #161115 0%, #0d0f17 100%);
+      border-color: rgba(239, 68, 68, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
-    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 38px; align-items: center; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 700;
-    }
-    .pill-red { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
-    .pill-cyan { background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35); color: var(--cyan); }
-
-    h1 {
-      font-size: clamp(30px, 4.3vw, 48px); line-height: 1.12; font-weight: 800;
-      letter-spacing: -1px; margin-bottom: 16px;
-    }
-    h1 span { color: var(--red); }
-    .hero-desc { color: var(--muted); font-size: 16px; margin-bottom: 26px; max-width: 550px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-    .stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      padding-top: 20px; border-top: 1px solid var(--border);
-    }
-    .stat strong { display: block; font-size: 20px; font-weight: 800; }
-    .stat span { font-size: 12.5px; color: var(--muted); }
-
-    /* Quote Card */
-    .quote-card {
-      background: var(--surface); border: 1px solid rgba(239, 68, 68, 0.28);
-      border-radius: 20px; padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.52);
-    }
-    .quote-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
-    .quote-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-    .field { margin-bottom: 13px; }
-    .field label {
-      display: block; font-size: 11.5px; font-weight: 700; color: var(--muted);
-      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
-    }
-    .field input, .field select {
-      width: 100%; padding: 12px 14px; border-radius: 10px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text); font-size: 14px; font-family: inherit;
-    }
-    .field input:focus, .field select:focus { outline: none; border-color: var(--red); }
-    .tip-box {
-      background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.25);
-      border-radius: 10px; padding: 10px 13px; margin: 14px 0 16px;
-      font-size: 12.5px; color: #bbf7d0;
+    .card-motor:hover {
+      border-color: rgba(239, 68, 68, 0.85);
+      box-shadow: 0 28px 70px rgba(239, 68, 68, 0.22);
     }
 
-    /* Sections */
-    section { padding: 60px 0; }
-    .alt-bg { background: rgba(255,255,255,0.015); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .sec-head { margin-bottom: 32px; }
-    .eyebrow { font-size: 12px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-    .sec-head h2 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; letter-spacing: -0.6px; margin-bottom: 8px; }
-    .sec-head p { color: var(--muted); font-size: 15px; max-width: 650px; }
-
-    /* Dual Business Cards */
-    .dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .biz-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+    /* Telekom Card */
+    .card-telekom {
+      background:
+        radial-gradient(520px 300px at 85% 15%, rgba(6, 182, 212, 0.25), transparent 68%),
+        radial-gradient(400px 260px at 10% 90%, rgba(37, 99, 235, 0.22), transparent 70%),
+        linear-gradient(155deg, #0c1726 0%, #0a0f1c 100%);
+      border-color: rgba(6, 182, 212, 0.34);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
-    .biz-card.motor { border-top: 4px solid var(--red); }
-    .biz-card.telecom { border-top: 4px solid var(--cyan); }
-    .biz-tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; display: block; }
-    .biz-card.motor .biz-tag { color: #fca5a5; }
-    .biz-card.telecom .biz-tag { color: var(--cyan); }
-    .biz-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
-    .biz-card p { font-size: 14.5px; color: var(--muted); margin-bottom: 16px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      background: var(--surface-2); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #e2e8f0;
+    .card-telekom:hover {
+      border-color: rgba(34, 211, 238, 0.85);
+      box-shadow: 0 28px 70px rgba(6, 182, 212, 0.22);
     }
 
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-      transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column;
+    .card-eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      letter-spacing: 0.4px; width: fit-content; margin-bottom: 14px;
     }
-    .card:hover { transform: translateY(-4px); border-color: rgba(239, 68, 68, 0.45); }
-    .card-stage {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      height: 195px; padding: 14px; display: flex; align-items: center; justify-content: center;
-      border-bottom: 1px solid var(--border);
+    .card-motor .card-eyebrow {
+      background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.48); color: #fca5a5;
     }
-    .card-img {
-      max-width: 100%; max-height: 100%; object-fit: contain; display: block;
-    }
-    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-    .model-tag {
-      font-size: 11px; font-weight: 800; color: #fca5a5; text-transform: uppercase;
-      letter-spacing: 0.6px; margin-bottom: 4px;
-    }
-    .card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 6px; }
-    .card p { font-size: 13.2px; color: var(--muted); flex: 1; }
-    .model-cta {
-      display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700;
-      color: var(--red); text-decoration: none;
-    }
-    .photo-note {
-      margin-top: 16px; font-size: 12.5px; color: var(--muted); text-align: center;
+    .card-telekom .card-eyebrow {
+      background: rgba(6, 182, 212, 0.16); border: 1px solid rgba(34, 211, 238, 0.45); color: #67e8f9;
     }
 
-    /* Contact & Map */
-    .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: stretch; }
-    .info-cards { display: grid; gap: 12px; }
-    .info-row {
-      display: flex; gap: 14px; align-items: flex-start;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: 14px;
+    .portal-card h2 {
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      margin-bottom: 10px;
     }
-    .info-row strong { display: block; font-size: 12.5px; color: #fca5a5; margin-bottom: 2px; }
-    .info-row a { color: var(--text); text-decoration: none; font-weight: 700; }
-    .map-box {
-      border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
-      min-height: 320px; background: var(--surface); display: flex; flex-direction: column;
-    }
-    .map-box iframe { width: 100%; flex: 1; min-height: 270px; border: 0; }
-    .map-footer {
-      padding: 12px 16px; background: var(--surface-2);
-      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    .portal-card .desc {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      max-width: 470px;
+      margin-bottom: 18px;
     }
 
-    footer { border-top: 1px solid var(--border); padding: 26px 0 18px; text-align: center; color: var(--muted); font-size: 13px; }
+    /* Visual Showcase inside each Split Card */
+    .visual-stage {
+      border-radius: 18px;
+      margin: 8px 0 20px;
+      height: 195px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-motor .visual-stage {
+      background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(226,232,240,0.94) 100%);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 12px 18px;
+      gap: 10px;
+    }
+    .motor-showcase-img {
+      max-height: 165px;
+      max-width: 48%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.22));
+      transition: transform 0.3s ease;
+    }
+    .card-motor:hover .motor-showcase-img {
+      transform: scale(1.05);
+    }
 
-    .floating-wa {
-      position: fixed; right: 22px; bottom: 22px; z-index: 55;
-      background: var(--green); color: #052e16; font-weight: 800;
-      padding: 13px 20px; border-radius: 999px; text-decoration: none;
-      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.35); display: inline-flex; align-items: center; gap: 8px; font-size: 14px;
+    .card-telekom .visual-stage {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 58, 138, 0.55));
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 18px;
+      flex-direction: column;
+      gap: 14px;
     }
-    .mobile-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-      background: rgba(9, 11, 16, 0.96); backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border); padding: 10px 14px; display: none; gap: 10px;
+    .operator-row {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center;
     }
-    .mobile-bar a { flex: 1; padding: 12px 10px; font-size: 14px; }
+    .op-badge {
+      padding: 11px 22px; border-radius: 14px; font-weight: 800; font-size: 16px;
+      letter-spacing: 0.4px; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+    }
+    .op-turkcell {
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #0f172a;
+    }
+    .op-vodafone {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #ffffff;
+    }
+    .telecom-icons {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    }
+    .t-mini {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; color: #e2e8f0;
+    }
+
+    .feature-pills {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px;
+    }
+    .fpill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; color: #e2e8f0;
+    }
+
+    .enter-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 22px; border-radius: 14px;
+      font-weight: 800; font-size: 15.5px; color: #ffffff;
+      transition: filter 0.2s, transform 0.2s;
+    }
+    .card-motor .enter-btn {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.35);
+    }
+    .card-telekom .enter-btn {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.32);
+    }
+    .portal-card:hover .enter-btn {
+      filter: brightness(1.08);
+    }
+    .enter-arrow {
+      font-size: 20px; transition: transform 0.2s;
+    }
+    .portal-card:hover .enter-arrow {
+      transform: translateX(5px);
+    }
+
+    /* Compact Info Strip Below Fold (SEO + Quick Contact) */
+    .info-strip {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+    .branch-mini strong {
+      display: block; font-size: 14px; margin-bottom: 3px;
+    }
+    .branch-mini.m strong { color: #fca5a5; }
+    .branch-mini.t strong { color: #67e8f9; }
+    .branch-mini span { display: block; font-size: 13px; color: var(--muted); }
+    .branch-mini a { color: var(--text); text-decoration: none; font-weight: 700; }
+
+    .wa-direct {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--green); color: #052e16; font-weight: 800; font-size: 14px;
+      padding: 13px 20px; border-radius: 12px; text-decoration: none; white-space: nowrap;
+    }
+    .wa-direct:hover { filter: brightness(1.06); }
+
+    footer {
+      text-align: center;
+      padding: 18px 20px 28px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
 
     @media (max-width: 900px) {
-      .hero-grid, .dual-grid, .grid-4, .contact-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .floating-wa { display: none; }
-      .mobile-bar { display: flex; }
+      .split-grid { grid-template-columns: 1fr; gap: 16px; }
+      .portal-card { min-height: auto; padding: 22px; }
+      .visual-stage { height: 155px; }
+      .info-strip { grid-template-columns: 1fr; }
+      .wa-direct { width: 100%; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Ceylan Motor (Arora Bayi) & Ceylan Telekom",
+    "areaServed": "Kuyucak, Aydın",
+    "telephone": "+905437164958",
+    "description": "Kuyucak Arora Fabrika Satış Mağazası, yetkili motosiklet servisi ve Turkcell & Vodafone yetkili iletişim noktası."
+  }
+  </script>
 </head>
 <body>
-  <div class="top-strip">
-    <div class="container top-strip-inner">
-      <span>🏍️ <strong>Ceylan Motor Arora Fabrika Satış Mağazası</strong> &amp; Ceylan Telekom (Kuyucak / Aydın)</span>
-      <span>📞 Motor Satış: <strong>0543 716 49 58</strong> • Telekom: <strong>0256 371 25 64</strong></span>
-    </div>
-  </div>
 
-  <nav>
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <div class="brand-mark">CM</div>
-        <div class="brand-text">
-          <strong>Ceylan Motor &amp; Telekom</strong>
-          <span>Arora Yetkili Bayi • Kuyucak / Aydın</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <div class="brand-logo">C</div>
+        <div class="brand-txt">
+          <strong>CEYLAN MOTOR &amp; TELEKOM</strong>
+          <span>Kuyucak / Aydın • İki Şubemiz Tek Çatı Altında</span>
         </div>
       </a>
-      <div class="nav-links">
-        <a href="#subeler">İki Şubemiz</a>
-        <a href="#modeller">Motosiklet &amp; Hizmetler</a>
-        <a href="#iletisim">Adres &amp; Harita</a>
-        <a href="tel:+905437164958" class="btn btn-red">📞 0543 716 49 58</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="pills">
-          <span class="pill pill-red">🏍️ Arora Fabrika Satış Mağazası &amp; Yetkili Servis</span>
-          <span class="pill pill-cyan">📱 Turkcell &amp; Vodafone Yetkili Nokta</span>
-        </div>
-        <h1>Kuyucak'ta <span>Motosiklet, Elektrikli 3 Teker</span> ve İletişimin Adresi</h1>
-        <p class="hero-desc">
-          Arora Fabrika Satış Mağazası güvencesiyle sıfır Arora scooter, touring ve naked motosikletler, adrese teslim Arora elektrikli 3 teker bisikletler, yetkili servis desteği ve Ceylan Telekom şubemizle Kuyucak ve Nazilli çevresindeyiz.
-        </p>
-        <div class="hero-cta">
-          <a href="#fiyat" class="btn btn-wa">💬 WhatsApp'tan Güncel Fiyat Al</a>
-          <a href="tel:+905437164958" class="btn btn-outline">📞 Hemen Ara: 0543 716 49 58</a>
-        </div>
-        <div class="stats">
-          <div class="stat"><strong>Adrese Teslim</strong><span>Kuyucak &amp; Çevre İlçeler</span></div>
-          <div class="stat"><strong>Sıfır &amp; 2. El</strong><span>Motosiklet &amp; Elektrikli</span></div>
-          <div class="stat"><strong>Yetkili Servis</strong><span>Bakım &amp; Yedek Parça</span></div>
-        </div>
-      </div>
-
-      <div class="quote-card" id="fiyat">
-        <h3>WhatsApp Hızlı Stok &amp; Fiyat Sor</h3>
-        <p class="sub">İlgilendiğiniz aracı veya hizmeti seçin, mesajınız doğrudan mağazamıza açılsın.</p>
-        <div class="field">
-          <label>Hangi Ürün / Hizmet?</label>
-          <select id="itemPick">
-            <option value="Arora Cappuccino 50 / Pro 125 Scooter">🏍️ Arora Cappuccino 50 / Pro 125 Scooter</option>
-            <option value="Arora Rüzgar New / Elektrikli 3 Teker (Adrese Teslim)">⚡ Arora Rüzgar New / Elektrikli 3 Teker</option>
-            <option value="Arora MT 125 / Naked & Spor Serisi">🔥 Arora MT 125 / Naked &amp; Spor Serisi</option>
-            <option value="Arora GS 525 / Touring Serisi">🧭 Arora GS 525 / Touring Serisi</option>
-            <option value="Arora Yetkili Servis / Bakım / Yedek Parça">🔧 Arora Yetkili Servis / Bakım / Yedek Parça</option>
-            <option value="Ceylan Telekom (Cep Telefonu / Hat / Aksesuar)">📱 Ceylan Telekom (Telefon / Hat / Aksesuar)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Ödeme Tercihiniz</label>
-          <select id="payType">
-            <option>Kredi Kartına Taksit Seçenekleri</option>
-            <option>Peşin / Nakit Fiyat Bilgisi</option>
-            <option>2. El Takas Değerlendirmesi</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Model veya Kısa Not (İsteğe Bağlı)</label>
-          <input type="text" id="modelNote" placeholder="Örn: Arora Cappucino, 3 teker elektrikli, Kuyucak teslim" />
-        </div>
-        <div class="tip-box">
-          🚚 <strong>Hızlı Teslimat:</strong> Elektrikli 3 teker ve motosikletlerde adrese teslimat imkanımız vardır.
-        </div>
-        <button class="btn btn-wa" style="width:100%" onclick="sendWa()">
-          💬 WhatsApp'tan Fiyat &amp; Stok Sor
-        </button>
+      <div class="top-quick">
+        <a href="tel:+905437164958" class="top-chip">📞 Motor: 0543 716 49 58</a>
+        <a href="tel:+902563712564" class="top-chip">☎️ Telekom: 0256 371 25 64</a>
+        <a href="https://wa.me/905437164958?text=Merhaba%2C%20Ceylan%20Motor%20%2F%20Telekom%20web%20sitenizden%20yaz%C4%B1yorum." target="_blank" rel="noopener" class="top-chip wa">💬 WhatsApp</a>
       </div>
     </div>
   </header>
 
-  <section id="subeler" class="alt-bg">
-    <div class="container">
-      <div class="sec-head">
-        <div class="eyebrow">Tek Güvence, İki Güçlü Şube</div>
-        <h2>Ceylan Motor ve Ceylan Telekom</h2>
-        <p>Kuyucak merkezde hem motosiklet showroom &amp; yetkili servis hem de GSM iletişim mağazamızla yanınızdayız.</p>
-      </div>
-      <div class="dual-grid">
-        <div class="biz-card motor">
-          <span class="biz-tag">ŞUBE 1 • ARORA FABRİKA SATIŞ MAĞAZASI</span>
-          <h3>Ceylan Motor (Arora Yetkili Bayi)</h3>
-          <p>Sıfır Arora scooter, touring, naked ve elektrikli 3 teker modelleri, güvenilir 2. el takas seçenekleri ve satış sonrası Arora yetkili servis desteği.</p>
-          <div class="chips">
-            <span class="chip">Arora Fabrika Satış</span>
-            <span class="chip">Arora Elektrikli 3 Teker</span>
-            <span class="chip">Cappuccino &amp; Safari</span>
-            <span class="chip">GS 525 &amp; MT 125</span>
-            <span class="chip">Yetkili Servis</span>
-          </div>
-        </div>
-
-        <div class="biz-card telecom">
-          <span class="biz-tag">ŞUBE 2 • GSM &amp; İLETİŞİM MAĞAZASI</span>
-          <h3>Ceylan Telekom (Ceylan İletişim)</h3>
-          <p>Turkcell ve Vodafone yetkili satış noktası. Sıfır cep telefonu, numara taşıma, yeni hat, fatura/TL işlemleri, ev interneti (Naznet) ve telefon aksesuarları.</p>
-          <div class="chips">
-            <span class="chip">Turkcell Yetkili Nokta</span>
-            <span class="chip">Vodafone Bayii</span>
-            <span class="chip">Sıfır Cep Telefonu</span>
-            <span class="chip">Kılıf &amp; Aksesuar</span>
-            <span class="chip">Ev İnterneti</span>
-          </div>
-        </div>
-      </div>
+  <main class="portal-wrap">
+    <div class="portal-intro">
+      <div class="loc-badge">📍 KUYUCAK / AYDIN • YETKİLİ BAYİ VE İLETİŞİM MERKEZİ</div>
+      <h1>Hangi Şubemize Göz Atmak İstersiniz?</h1>
+      <p>Aşağıdan <strong>Ceylan Motor (Arora Bayi)</strong> veya <strong>Ceylan Telekom (Turkcell &amp; Vodafone)</strong> bölümünü seçip doğrudan ilgili sayfaya geçebilirsiniz.</p>
     </div>
-  </section>
 
-  <section id="modeller">
-    <div class="container">
-      <div class="sec-head">
-        <div class="eyebrow">Arora Yetkili Bayi Vitrini</div>
-        <h2>Öne Çıkan Arora Modelleri</h2>
-        <p>Kuyucak Arora Fabrika Satış Mağazamızda stoktaki tüm sıfır Arora modellerini inceleyebilir, WhatsApp'tan anlık fiyat ve taksit sorabilirsiniz.</p>
-      </div>
-      <div class="grid-4">
-        <div class="card">
-          <div class="card-stage">
-            <img class="card-img" src="./images/arora_cappuccino.webp" alt="Arora Cappuccino Pro 125" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <span class="model-tag">ARORA SCOOTER</span>
-            <h3>Arora Cappuccino 50 / Pro 125</h3>
-            <p>Klasik tasarım, B ehliyet uyumlu 50 cc ve güçlü 125 cc seçenekleri, LED farlar ve konforlu şehir içi sürüş.</p>
-            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-stage">
-            <img class="card-img" src="./images/arora_ruzgar_3teker.webp" alt="Arora Rüzgar New 3 Teker Elektrikli" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <span class="model-tag">ARORA 3 TEKER ELEKTRİKLİ</span>
-            <h3>Arora Rüzgar New</h3>
-            <p>Dengeli 3 tekerlekli yapı, geniş sepet, düşük enerji tüketimi ve Kuyucak çevresi adrese teslim avantajı.</p>
-            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-stage">
-            <img class="card-img" src="./images/arora_mt125.webp" alt="Arora MT 125" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <span class="model-tag">ARORA NAKED / SPOR</span>
-            <h3>Arora MT 125</h3>
-            <p>Keskin hatlar, güçlü 125 cc motor, disk fren güvenliği ve modern dijital gösterge paneli.</p>
-            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-stage">
-            <img class="card-img" src="./images/arora_touring.webp" alt="Arora GS 525 Touring" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <span class="model-tag">ARORA TOURING</span>
-            <h3>Arora GS 525</h3>
-            <p>Uzun yol ve macera için 3'lü alüminyum çanta, yüksek tork, ABS fren ve konforlu touring sürüşü.</p>
-            <a href="#fiyat" class="model-cta">Fiyat &amp; Stok Sor →</a>
-          </div>
-        </div>
-      </div>
-      <p class="photo-note">* Tüm görseller resmi Arora modelleridir. Onay sonrası mağazanızdaki güncel stok ve kampanyalı modeller eklenir.</p>
-    </div>
-  </section>
-
-  <section id="iletisim" class="alt-bg">
-    <div class="container">
-      <div class="sec-head">
-        <div class="eyebrow">İletişim &amp; Konum</div>
-        <h2>Kuyucak Mağazalarımıza Bekleriz</h2>
-        <p>Motor showroom'umuzu ziyaret edin, modelleri yakından inceleyip test edin.</p>
-      </div>
-      <div class="contact-grid">
+    <div class="split-grid">
+      <!-- SOL KART: CEYLAN MOTOR -->
+      <a href="./motor.html" class="portal-card card-motor">
         <div>
-          <div class="info-cards">
-            <div class="info-row">
-              <span style="font-size:20px;">🏍️</span>
-              <div><strong>Ceylan Motor (Arora Showroom)</strong>Aydınoğlu Mah., Manolya Sk. / Karanfil Sk., 09930 Kuyucak / Aydın</div>
-            </div>
-            <div class="info-row">
-              <span style="font-size:20px;">📱</span>
-              <div><strong>Ceylan Telekom (Turkcell &amp; Vodafone)</strong>Fatih Mah., İsmet İnönü Cd., 09930 Kuyucak / Aydın</div>
-            </div>
-            <div class="info-row">
-              <span style="font-size:20px;">📞</span>
-              <div><strong>Motor Satış &amp; WhatsApp</strong><a href="tel:+905437164958">0543 716 49 58</a></div>
-            </div>
-            <div class="info-row">
-              <span style="font-size:20px;">☎️</span>
-              <div><strong>Ceylan Telekom Sabit Hat</strong><a href="tel:+902563712564">0256 371 25 64</a></div>
-            </div>
+          <span class="card-eyebrow">🏍️ ARORA FABRİKA SATIŞ MAĞAZASI</span>
+          <h2>Ceylan Motor</h2>
+          <p class="desc">
+            Sıfır Arora scooter, touring, naked motosikletler, adrese teslim elektrikli 3 teker modelleri, 2. el takas ve yetkili servis desteği.
+          </p>
+          <div class="visual-stage">
+            <img class="motor-showcase-img" src="./images/arora_cappuccino.webp" alt="Arora Cappuccino Scooter" />
+            <img class="motor-showcase-img" src="./images/arora_mt125.webp" alt="Arora MT 125 Motosiklet" />
           </div>
-          <div style="display:flex; gap:10px; margin-top:16px;">
-            <a href="tel:+905437164958" class="btn btn-red" style="flex:1;">📞 Hemen Ara</a>
-            <a href="https://wa.me/905437164958?text=Merhaba%2C%20Ceylan%20Motor%20Arora%20modelleri%20hakk%C4%B1nda%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa" style="flex:1;">💬 WhatsApp</a>
+          <div class="feature-pills">
+            <span class="fpill">Arora Cappuccino &amp; Pro 125</span>
+            <span class="fpill">Elektrikli 3 Teker</span>
+            <span class="fpill">GS 525 &amp; MT 125</span>
+            <span class="fpill">Yetkili Servis</span>
           </div>
         </div>
+        <div class="enter-btn">
+          <span>Ceylan Motor Sayfasına Git</span>
+          <span class="enter-arrow">→</span>
+        </div>
+      </a>
 
-        <div class="map-box">
-          <iframe
-            title="Ceylan Motor Arora Kuyucak Harita"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=Ceylan+motor+Arora+fabrika+sat%C4%B1%C5%9F+ma%C4%9Fazas%C4%B1+Kuyucak+Ayd%C4%B1n&t=&z=16&ie=UTF8&iwloc=&output=embed">
-          </iframe>
-          <div class="map-footer">
-            <span style="color:var(--muted);">Aydınoğlu Mah. • Kuyucak / Aydın</span>
-            <a href="https://www.google.com/maps/search/?api=1&query=Ceylan+motor+Arora+fabrika+sat%C4%B1%C5%9F+ma%C4%9Fazas%C4%B1+Kuyucak+Ayd%C4%B1n" target="_blank" rel="noopener" class="btn btn-red" style="padding:8px 14px; font-size:13px;">📍 Yol Tarifi Al</a>
+      <!-- SAĞ KART: CEYLAN TELEKOM -->
+      <a href="./telekom.html" class="portal-card card-telekom">
+        <div>
+          <span class="card-eyebrow">📱 YETKİLİ GSM &amp; İLETİŞİM MERKEZİ</span>
+          <h2>Ceylan Telekom</h2>
+          <p class="desc">
+            Turkcell ve Vodafone yetkili işlemleri, yeni hat ve numara taşıma, fatura ödeme, sıfır cep telefonları, ev interneti ve orijinal aksesuarlar.
+          </p>
+          <div class="visual-stage">
+            <div class="operator-row">
+              <span class="op-badge op-turkcell">TURKCELL</span>
+              <span class="op-badge op-vodafone">VODAFONE</span>
+            </div>
+            <div class="telecom-icons">
+              <span class="t-mini">📱 Sıfır &amp; 2. El Telefon</span>
+              <span class="t-mini">📶 Hat &amp; Numara Taşıma</span>
+              <span class="t-mini">🌐 Ev İnterneti</span>
+            </div>
+          </div>
+          <div class="feature-pills">
+            <span class="fpill">Turkcell Yetkili Nokta</span>
+            <span class="fpill">Vodafone Bayii</span>
+            <span class="fpill">Fatura &amp; TL İşlemleri</span>
+            <span class="fpill">Kılıf &amp; Aksesuar</span>
           </div>
         </div>
-      </div>
+        <div class="enter-btn">
+          <span>Ceylan Telekom Sayfasına Git</span>
+          <span class="enter-arrow">→</span>
+        </div>
+      </a>
     </div>
-  </section>
+
+    <!-- Alt Hızlı Şube Bilgileri -->
+    <section class="info-strip" aria-label="Şube İletişim Bilgileri">
+      <div class="branch-mini m">
+        <strong>🏍️ Ceylan Motor (Arora Showroom)</strong>
+        <span>Aydınoğlu Mah., Manolya Sk. / Karanfil Sk., Kuyucak / Aydın</span>
+        <span>Telefon: <a href="tel:+905437164958">0543 716 49 58</a></span>
+      </div>
+      <div class="branch-mini t">
+        <strong>📱 Ceylan Telekom (Ceylan İletişim)</strong>
+        <span>Fatih Mah., İsmet İnönü Cd., Kuyucak / Aydın</span>
+        <span>Telefon: <a href="tel:+902563712564">0256 371 25 64</a></span>
+      </div>
+      <a href="https://wa.me/905437164958?text=Merhaba%2C%20Ceylan%20Motor%20veya%20Telekom%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="wa-direct">
+        💬 Hızlı WhatsApp Bilgi
+      </a>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">© 2026 Ceylan Motor (Arora Bayi) &amp; Ceylan Telekom • Kuyucak / Aydın • Tüm Hakları Saklıdır.</div>
+    © 2026 Ceylan Motor (Arora Yetkili Bayi) &amp; Ceylan Telekom • Kuyucak / Aydın
   </footer>
 
-  <a href="https://wa.me/905437164958?text=Merhaba%2C%20Ceylan%20Motor%20stok%20ve%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="floating-wa">💬 WhatsApp Fiyat Sor</a>
-
-  <div class="mobile-bar">
-    <a href="tel:+905437164958" class="btn btn-red">📞 Hemen Ara</a>
-    <a href="https://wa.me/905437164958?text=Merhaba%2C%20Ceylan%20Motor%20stok%20ve%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
-  </div>
-
-  <script>
-    function sendWa() {
-      const item = document.getElementById('itemPick').value;
-      const pay = document.getElementById('payType').value;
-      const note = document.getElementById('modelNote').value.trim();
-      let msg = `Merhaba, Ceylan Motor web sitenizden yazıyorum.\nİlgilendiğim Ürün: ${item}\nÖdeme Tercihi: ${pay}`;
-      if (note) msg += `\nModel / Not: ${note}`;
-      msg += `\nStok ve güncel fiyat bilgisi alabilir miyim?`;
-      window.open("https://wa.me/905437164958?text=" + encodeURIComponent(msg), "_blank", "noopener");
-    }
-  </script>
 </body>
 </html>
