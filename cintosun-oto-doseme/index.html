@@ -315,9 +315,158 @@
       .floating-wa { display: none; }
       .mobile-bar { display: flex; }
     }
+
+    /* Bespoke 1.6s Leather-Stitch Opening Curtain */
+    .intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      background-color: #090807;
+      background-image:
+        radial-gradient(520px 340px at 50% 48%, rgba(224, 145, 50, 0.22), transparent 68%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 28px);
+      transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.5s ease;
+    }
+    .intro-curtain.hide {
+      transform: translateY(-102%);
+      opacity: 0.96;
+      pointer-events: none;
+    }
+    .intro-curtain.gone { display: none; }
+
+    .intro-badge {
+      width: 72px; height: 72px; border-radius: 20px;
+      background: linear-gradient(135deg, #f5b041 0%, #c2781a 55%, #8a4b08 100%);
+      color: #0c0a09; font-weight: 800; font-size: 34px;
+      display: grid; place-items: center;
+      box-shadow: 0 14px 40px rgba(224, 145, 50, 0.42), inset 0 1px 0 rgba(255,255,255,0.45);
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: scale(0.82) translateY(8px);
+      animation: introPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
+    }
+    .intro-title {
+      font-size: clamp(24px, 4.6vw, 40px);
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: #fafaf9;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: introUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+    }
+    .intro-title span { color: var(--accent-bright); }
+
+    .intro-stitch-wrap {
+      width: min(320px, 78vw);
+      height: 18px;
+      margin: 12px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .intro-stitch-svg { width: 100%; height: 14px; overflow: visible; }
+    .stitch-base {
+      stroke: rgba(245, 176, 65, 0.18);
+      stroke-width: 2;
+      stroke-dasharray: 8 6;
+      fill: none;
+    }
+    .stitch-gold {
+      stroke: #f5b041;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 10 7;
+      fill: none;
+      filter: drop-shadow(0 0 6px rgba(245, 176, 65, 0.7));
+    }
+    .stitch-clip-rect {
+      width: 0;
+      animation: stitchRun 0.95s cubic-bezier(0.35, 0, 0.2, 1) 0.18s forwards;
+    }
+
+    .intro-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #d6d3d1;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: introUp 0.5s ease 0.48s forwards;
+    }
+    .intro-skip {
+      position: absolute;
+      bottom: 24px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.4px;
+    }
+
+    @keyframes introPop {
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes introUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes stitchRun {
+      to { width: 320px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intro-curtain { display: none !important; }
+    }
   </style>
 </head>
 <body>
+  <!-- 1.6s Deri Dikişli Prestij Açılış Perdesi (İlk girişte 1 kez oynar, dokununca anında geçer) -->
+  <div class="intro-curtain" id="introCurtain" aria-hidden="true" onclick="dismissIntro()">
+    <div class="intro-badge">C</div>
+    <div class="intro-title">CİNTOSUN <span>OTO DÖŞEME</span></div>
+    <div class="intro-stitch-wrap">
+      <svg class="intro-stitch-svg" viewBox="0 0 320 14" preserveAspectRatio="none">
+        <defs>
+          <clipPath id="stitchClip">
+            <rect class="stitch-clip-rect" x="0" y="0" height="14" />
+          </clipPath>
+        </defs>
+        <line class="stitch-base" x1="4" y1="7" x2="316" y2="7" />
+        <line class="stitch-gold" x1="4" y1="7" x2="316" y2="7" clip-path="url(#stitchClip)" />
+      </svg>
+    </div>
+    <div class="intro-sub">Engin Cintosun • Nazilli • 4,5 ★ Usta İşçilik</div>
+    <div class="intro-skip">Geçmek için dokunun ›</div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('introCurtain');
+      if (!el) return;
+      var forceShow = window.location.search.indexOf('intro=1') !== -1;
+      try {
+        if (!forceShow && sessionStorage.getItem('cintosun_intro_seen') === '1') {
+          el.classList.add('gone');
+          return;
+        }
+        sessionStorage.setItem('cintosun_intro_seen', '1');
+      } catch (e) {}
+      var done = false;
+      window.dismissIntro = function () {
+        if (done) return;
+        done = true;
+        el.classList.add('hide');
+        setTimeout(function () { el.classList.add('gone'); }, 680);
+      };
+      setTimeout(window.dismissIntro, 1550);
+    })();
+  </script>
   <div class="top-strip">
     <div class="container top-strip-inner">
       <span>📍 <strong>Yeni Sanayi Sitesi, 523. Sk. (D/9 Blok)</strong> • Nazilli / Aydın</span>
