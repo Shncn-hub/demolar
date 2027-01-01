@@ -5,6 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ceylan Motor | Arora Fabrika Satış Mağazası &amp; Yetkili Servis | Kuyucak</title>
   <meta name="description" content="Kuyucak Ceylan Motor Arora Fabrika Satış Mağazası. Sıfır Arora motosikletler, temiz kontrollü 2. el motorlar, değerinde takas, elektrikli 3 teker, kapıya teslimat ve yetkili servis." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ceylan Motor | Arora Fabrika Satış Mağazası &amp; Yetkili Servis | Kuyucak" />
+  <meta property="og:description" content="Sıfır Arora motosikletler, kontrollü 2. el motorlar, elektrikli 3 teker ve yetkili servis. Kuyucak / Aydın. Tel: 0543 716 49 58" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="geo.region" content="TR-09" />
+  <meta name="geo.placename" content="Kuyucak, Aydın" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["MotorcycleDealer", "AutoRepair"],
+    "name": "Ceylan Motor (Arora Yetkili Bayi)",
+    "description": "Kuyucak Arora Fabrika Satış Mağazası. Sıfır ve 2. el motosiklet, elektrikli 3 teker, değerinde takas ve yetkili servis.",
+    "telephone": "+905437164958",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Fatih Mah., İnönü Cd. No:61",
+      "addressLocality": "Kuyucak",
+      "addressRegion": "Aydın",
+      "postalCode": "09930",
+      "addressCountry": "TR"
+    },
+    "areaServed": ["Kuyucak", "Nazilli", "Buharkent", "Sultanhisar", "Aydın"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -19,6 +43,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.08);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -76,14 +101,19 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
-      text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; font-family: inherit;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: transform 160ms var(--ease-out), filter 160ms ease, background-color 160ms ease;
+      font-family: inherit;
     }
-    .btn-red { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; }
-    .btn-red:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-wa { background: var(--green); color: #052e16; }
-    .btn-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
-    .btn-outline:hover { background: rgba(255,255,255,0.06); }
+    .btn:active, .sw-btn:active, .car-btn:active, .cat-tab:active { transform: scale(0.97); }
+    .btn-red, .nav-links a.btn-red { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; }
+    .btn-wa, .nav-links a.btn-wa { background: var(--green); color: #052e16; }
+    .btn-outline, .nav-links a.btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-red:hover { filter: brightness(1.08); transform: translateY(-1px); }
+      .btn-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
+      .btn-outline:hover { background: rgba(255,255,255,0.06); }
+    }
 
     .hero {
       padding: 54px 0 52px;
@@ -157,9 +187,12 @@
       width: 42px; height: 42px; border-radius: 50%;
       background: var(--surface); border: 1px solid rgba(239, 68, 68, 0.4);
       color: #ffffff; font-size: 18px; font-weight: 800; cursor: pointer;
-      display: grid; place-items: center; transition: all 0.2s;
+      display: grid; place-items: center;
+      transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
     }
-    .car-btn:hover { background: var(--red); border-color: var(--red); transform: scale(1.06); }
+    @media (hover: hover) and (pointer: fine) {
+      .car-btn:hover { background: var(--red); border-color: var(--red); transform: scale(1.06); }
+    }
 
     .carousel-viewport {
       overflow: hidden;
@@ -287,7 +320,8 @@
     .cat-tab {
       background: var(--surface-2); border: 1px solid var(--border); color: #cbd5e1;
       padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      cursor: pointer; font-family: inherit; transition: all 0.2s;
+      cursor: pointer; font-family: inherit;
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
     .cat-tab:hover { border-color: rgba(239, 68, 68, 0.5); color: #fff; }
     .cat-tab.active {
@@ -330,7 +364,11 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35);
       color: #86efac; text-decoration: none; font-size: 12.2px; font-weight: 700;
-      padding: 7px 10px; border-radius: 8px; transition: all 0.2s;
+      padding: 7px 10px; border-radius: 8px;
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, color 150ms ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
     .cat-wa-btn:hover { background: var(--green); color: #052e16; }
     .drawer-note {
@@ -617,7 +655,7 @@
             </div>
             <div class="info-row">
               <span style="font-size:20px;">📱</span>
-              <div><strong>Diğer Şubemiz</strong><a href="./telekom.html" style="color:#67e8f9;">Ceylan Telekom (Turkcell &amp; Vodafone) Sayfasına Git →</a></div>
+              <div><strong>Diğer Şubemiz</strong><a href="./telekom.html" style="color:#67e8f9;">Ceylan Telekom (Turkcell &amp; Vodafone) Sayfasını Aç</a></div>
             </div>
           </div>
           <div style="display:flex; gap:10px; margin-top:16px;">
@@ -644,7 +682,7 @@
 
   <footer>
     <div class="container">
-      © 2026 Ceylan Motor (Arora Yetkili Bayi) • Kuyucak / Aydın • <a href="./index.html">Ana Ekran</a> • <a href="./telekom.html">Ceylan Telekom</a>
+      © 2027 Ceylan Motor (Arora Yetkili Bayi) • Kuyucak / Aydın • <a href="./index.html">Ana Ekran</a> • <a href="./telekom.html">Ceylan Telekom</a>
     </div>
   </footer>
 
@@ -708,7 +746,7 @@
               <span class="model-tag">${m.tag || 'ARORA'}</span>
               <h3>${m.name}</h3>
               <p>${m.info || ''}</p>
-              <a href="https://wa.me/905437164958?text=${waText}" target="_blank" rel="noopener" class="model-cta">💬 ${m.price ? 'Hemen Bilgi Al →' : 'Sıfır / 2. El Fiyat Sor →'}</a>
+              <a href="https://wa.me/905437164958?text=${waText}" target="_blank" rel="noopener" class="model-cta">💬 ${m.price ? "WhatsApp'tan Fiyat Al" : 'Sıfır / 2. El Fiyat Sor'}</a>
             </div>
           </div>
         </div>

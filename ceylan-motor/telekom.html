@@ -5,6 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ceylan Telekom | Turkcell &amp; Vodafone Yetkili İletişim Merkezi | Kuyucak</title>
   <meta name="description" content="Kuyucak Ceylan Telekom (Turkcell & Vodafone Yetkili Satış Noktası). Sıfır ve temiz 2. el cep telefonları, değerinde telefon takası, hat taşıma, fatura, ev interneti ve orijinal aksesuar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ceylan Telekom | Turkcell &amp; Vodafone Yetkili İletişim Merkezi | Kuyucak" />
+  <meta property="og:description" content="Kuyucak'ta sıfır ve 2. el cep telefonu, takas, hat taşıma, ev interneti ve aksesuar. Tel: 0256 371 25 64" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="geo.region" content="TR-09" />
+  <meta name="geo.placename" content="Kuyucak, Aydın" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobilePhoneStore",
+    "name": "Ceylan Telekom (Turkcell & Vodafone Yetkili Nokta)",
+    "description": "Kuyucak'ta sıfır ve 2. el cep telefonları, telefon takası, Turkcell ve Vodafone hat işlemleri, ev interneti ve orijinal aksesuar.",
+    "telephone": "+902563712564",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Fatih Mah., İnönü Cd. No:61",
+      "addressLocality": "Kuyucak",
+      "addressRegion": "Aydın",
+      "postalCode": "09930",
+      "addressCountry": "TR"
+    },
+    "areaServed": ["Kuyucak", "Nazilli", "Buharkent", "Sultanhisar", "Aydın"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -20,6 +44,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.09);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -76,14 +101,22 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
-      text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; font-family: inherit;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: transform 160ms var(--ease-out), filter 160ms ease, background-color 160ms ease;
+      font-family: inherit;
     }
-    .btn-cyan { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #fff; }
-    .btn-cyan:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-wa { background: var(--green); color: #052e16; }
-    .btn-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
-    .btn-outline:hover { background: rgba(255,255,255,0.06); }
+    .btn:active, .sw-btn:active { transform: scale(0.97); }
+    .btn-cyan, .nav-links a.btn-cyan { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #fff; }
+    .btn-wa, .nav-links a.btn-wa { background: var(--green); color: #052e16; }
+    .btn-outline, .nav-links a.btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-cyan:hover { filter: brightness(1.08); transform: translateY(-1px); }
+      .btn-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
+      .btn-outline:hover { background: rgba(255,255,255,0.06); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
 
     .hero {
       padding: 54px 0 52px;
@@ -367,7 +400,7 @@
             </div>
             <div class="info-row">
               <span style="font-size:20px;">🏍️</span>
-              <div><strong>Diğer Şubemiz</strong><a href="./motor.html" style="color:#fca5a5;">Ceylan Motor (Arora Yetkili Bayi) Sayfasına Git →</a></div>
+              <div><strong>Diğer Şubemiz</strong><a href="./motor.html" style="color:#fca5a5;">Ceylan Motor (Arora Yetkili Bayi) Sayfasını Aç</a></div>
             </div>
           </div>
           <div style="display:flex; gap:10px; margin-top:16px;">
@@ -394,7 +427,7 @@
 
   <footer>
     <div class="container">
-      © 2026 Ceylan Telekom (Turkcell &amp; Vodafone Yetkili Nokta) • Kuyucak / Aydın • <a href="./index.html">Ana Ekran</a> • <a href="./motor.html">Ceylan Motor</a>
+      © 2027 Ceylan Telekom (Turkcell &amp; Vodafone Yetkili Nokta) • Kuyucak / Aydın • <a href="./index.html">Ana Ekran</a> • <a href="./motor.html">Ceylan Motor</a>
     </div>
   </footer>
 

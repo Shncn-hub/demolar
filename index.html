@@ -4,9 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kurumsal Web Tasarım Demoları</title>
+  <meta name="description" content="Nazilli ve Kuyucak esnaf ve işletmeleri için mobil uyumlu, WhatsApp fiyat teklifli ve Google Haritalar destekli canlı web sitesi demoları." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kurumsal Web Tasarım Demoları" />
+  <meta property="og:description" content="Yerel işletmeler için hızlı, mobil odaklı ve dönüşüm tasarımıyla hazırlanmış canlı web sitesi örnekleri." />
+  <meta property="og:locale" content="tr_TR" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#0b0f19; --card:#131a2a; --border:rgba(255,255,255,0.09); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
+    :root { --bg:#0b0f19; --card:#131a2a; --border:rgba(255,255,255,0.09); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ease-out:cubic-bezier(0.23, 1, 0.32, 1); }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:48px 20px; }
     .wrap { max-width:960px; margin:0 auto; }
@@ -17,9 +22,15 @@
     .card {
       background:var(--card); border:1px solid var(--border); border-radius:18px; padding:24px;
       text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:10px;
-      transition:transform 0.2s, border-color 0.2s;
+      transition:transform 180ms var(--ease-out), border-color 180ms ease;
     }
-    .card:hover { transform:translateY(-4px); border-color:rgba(56,189,248,0.45); }
+    .card:active { transform:scale(0.98); }
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover { transform:translateY(-3px); border-color:rgba(56,189,248,0.45); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition:none; }
+    }
     .tag { font-size:12px; font-weight:700; color:#fbbf24; text-transform:uppercase; letter-spacing:0.6px; }
     .card h2 { font-size:20px; font-weight:800; }
     .card p { font-size:14px; color:var(--muted); line-height:1.55; flex:1; }
@@ -34,35 +45,35 @@
     <p class="lead">Mobil uyumlu, yüksek hızlı, WhatsApp randevu ve Google Harita entegrasyonlu kurumsal web sitesi örnekleri.</p>
 
     <div class="grid">
-      <a class="card" href="./cintosun-oto-doseme/">
+      <a class="card" href="./cintosun-oto-doseme/index.html">
         <span class="tag">Oto Döşeme & İç Dizayn • Nazilli</span>
         <h2>Cintosun Oto Döşeme</h2>
         <p>Engin Cintosun (Nazilli Yeni Sanayi) için özel WhatsApp fiyat formu, Google Harita konumu ve mobil uyumlu kurumsal vitrin.</p>
-        <span class="cta">Canlı Siteyi Aç →</span>
+        <span class="cta">Vitrini İncele</span>
       </a>
-      <a class="card" href="./cevher-aluminyum/">
+      <a class="card" href="./cevher-aluminyum/index.html">
         <span class="tag">Alüminyum, Cam Balkon & Winhouse PVC • Nazilli</span>
         <h2>Cevher Alüminyum</h2>
         <p>Özcan Bilgin (523. Sk.) için modern yenileme demosu: ücretsiz keşif formu, tüm doğrama sistemleri ve 0 TL hosting mimarisi.</p>
-        <span class="cta">Canlı Siteyi Aç →</span>
+        <span class="cta">Vitrini İncele</span>
       </a>
-      <a class="card" href="./mirev/">
+      <a class="card" href="./mirev/index.html">
         <span class="tag">Beyaz Eşya & Mobilya Showroom • Nazilli</span>
         <h2>MİREV Beyaz Eşya & Mobilya</h2>
         <p>İki ayrı mağaza (Siemens/Bosch Beyaz Eşya + Mobilya Showroom) ve komple çeyiz paketi teklif formlu kurumsal web sitesi.</p>
-        <span class="cta">Canlı Siteyi Aç →</span>
+        <span class="cta">Vitrini İncele</span>
       </a>
-      <a class="card" href="./ceylan-motor/">
+      <a class="card" href="./ceylan-motor/index.html">
         <span class="tag">Arora Motosiklet Bayi & Telekom • Kuyucak</span>
         <h2>Ceylan Motor & Telekom</h2>
         <p>Arora Fabrika Satış Mağazası, elektrikli 3 teker, yetkili servis ve Ceylan Telekom (Turkcell/Vodafone) tek çatı altında canlı vitrin.</p>
-        <span class="cta">Canlı Siteyi Aç →</span>
+        <span class="cta">Vitrini İncele</span>
       </a>
-      <a class="card" href="./demir-oto/">
+      <a class="card" href="./demir-oto/index.html">
         <span class="tag">Oto Servis & Bakım</span>
         <h2>Demir Oto Özel Servis</h2>
         <p>Etkileşimli bakım/randevu fiyat formu, tek tıkla WhatsApp & telefon bağlantısı, hizmet kartları ve Google yorum vitrini.</p>
-        <span class="cta">Canlı Siteyi Aç →</span>
+        <span class="cta">Vitrini İncele</span>
       </a>
     </div>
 

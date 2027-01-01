@@ -1,0 +1,14 @@
+# Ceylan Motor (Arora Bayi) & Ceylan Telekom
+
+> Kuyucak, Aydın'da Arora Yetkili Motosiklet Satış Mağazası, yetkili servis ve Turkcell & Vodafone yetkili iletişim merkezi.
+
+## İşletme Bilgileri
+- **Adres:** Fatih Mah., İnönü Cd. No:61, 09930 Kuyucak / Aydın
+- **Ceylan Motor & WhatsApp:** +90 543 716 49 58
+- **Ceylan Telekom Sabit Telefon:** +90 256 371 25 64
+- **Hizmet Bölgesi:** Kuyucak, Nazilli, Buharkent, Sultanhisar ve Aydın geneli
+
+## Sayfalar
+- [Ana Ekran](./index.html): Ceylan Motor ve Ceylan Telekom şubelerine hızlı geçiş.
+- [Ceylan Motor (Arora Yetkili Bayi)](./motor.html): Sıfır Arora motosikletler, elektrikli 3 teker modeller, kontrollü 2. el motorlar, değerinde takas ve yetkili servis.
+- [Ceylan Telekom (Turkcell & Vodafone)](./telekom.html): Sıfır ve 2. el cep telefonları, telefon takası, hat taşıma, fatura ödeme, ev interneti ve orijinal aksesuar.

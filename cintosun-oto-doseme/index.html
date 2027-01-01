@@ -9,7 +9,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cintosunoto.com.tr/" />
   <meta property="og:title" content="Cintosun Oto Döşeme | Engin Cintosun (Nazilli)" />
-  <meta property="og:description" content="Oto koltuk döşeme, sarkan tavan kaplama, direksiyon dikimi ve motosiklet selesi. Nazilli Yeni Sanayi 523. Sk. — 0544 528 94 40" />
+  <meta property="og:description" content="Oto koltuk döşeme, sarkan tavan kaplama, direksiyon dikimi ve motosiklet selesi. Nazilli Yeni Sanayi 523. Sk. | 0544 528 94 40" />
   <meta property="og:image" content="https://cintosunoto.com.tr/images/02_engin_usta_tavan.jpg" />
   <meta property="og:locale" content="tr_TR" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -115,6 +115,7 @@
       --text: #fafaf9;
       --muted: #a8a29e;
       --border: rgba(255, 255, 255, 0.08);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -173,11 +174,15 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
-      text-decoration: none; cursor: pointer; border: none; transition: all 0.2s;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: transform 160ms var(--ease-out), filter 160ms ease, background-color 160ms ease, border-color 160ms ease;
       font-family: inherit;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--accent-bright), var(--accent)); color: #0c0a09; }
-    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary, .nav-links a.btn-primary { background: linear-gradient(135deg, var(--accent-bright), var(--accent)); color: #0c0a09; }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    }
     .btn-wa { background: var(--green); color: #052e16; }
     .btn-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.18); }
@@ -554,10 +559,10 @@
         el.classList.add('hide');
         setTimeout(function () { el.classList.add('gone'); }, 680);
       };
-      setTimeout(window.dismissIntro, 1550);
+      setTimeout(window.dismissIntro, 950);
     })();
   </script>
-  <div class="top-strip">
+  <div class="top-strip" id="top">
     <div class="container top-strip-inner">
       <span>📍 <strong>Yeni Sanayi Sitesi, 523. Sk. (D/9 Blok)</strong> • Nazilli / Aydın</span>
       <span>📞 Engin Cintosun: <strong>0544 528 94 40</strong></span>
@@ -566,7 +571,7 @@
 
   <nav>
     <div class="container nav-inner">
-      <a href="#" class="brand">
+      <a href="#top" class="brand">
         <div class="brand-mark">C</div>
         <div class="brand-text">
           <strong>Cintosun Oto Döşeme</strong>
@@ -590,7 +595,7 @@
         <div class="rating-pill">★ 4,5 Google Puanı • 48 Müşteri Yorumu • Nazilli</div>
         <h1>Aracınızın İçini <span>İlk Günkü Şıklığına</span> Kavuşturuyoruz</h1>
         <p class="hero-desc">
-          <strong>Engin Cintosun</strong> ustalığıyla oto koltuk döşeme, sarkan tavan kaplama, direksiyon dikimi, motosiklet koltuğu ve özel araç içi dizayn — Nazilli Yeni Sanayi Sitesi'nde temiz, titiz ve garantili işçilik.
+          <strong>Engin Cintosun</strong> ustalığıyla oto koltuk döşeme, sarkan tavan kaplama, direksiyon dikimi, motosiklet koltuğu ve özel araç içi dizayn: Nazilli Yeni Sanayi Sitesi'nde temiz, titiz ve garantili işçilik.
         </p>
         <div class="hero-cta">
           <a href="https://wa.me/905445289440?text=Merhaba%20Engin%20Usta%2C%20oto%20d%C3%B6%C5%9Feme%20hakk%C4%B1nda%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp'tan Fiyat Al</a>
@@ -652,7 +657,7 @@
         <div class="card">
           <div class="icon-badge">🚘</div>
           <h3>Sarkan Tavan Kaplama</h3>
-          <p>Zamanla sarkma yapan araç tavanlarını yüksek ısıya dayanıklı yapıştırıcı ve orijinal tavan kumaşıyla kusursuz şekilde yeniliyoruz.</p>
+          <p>Zamanla sarkma yapan araç tavanlarını yüksek ısıya dayanıklı yapıştırıcı ve orijinal tavan kumaşıyla pürüzsüz ve kalıcı şekilde yeniliyoruz.</p>
         </div>
         <div class="card">
           <div class="icon-badge">🛞</div>
@@ -720,14 +725,14 @@
       </div>
 
       <div class="gallery-grid">
-        <div class="gal-card" onclick="openLb('./images/08_tavan_sonra_2.jpg', 'Bitmiş Sunrooflu Tavan Detay Görünümü — Sıfır Kırışıklık')">
+        <div class="gal-card" onclick="openLb('./images/08_tavan_sonra_2.jpg', 'Bitmiş Sunrooflu Tavan Detay Görünümü, Sıfır Kırışıklık')">
           <img src="./images/08_tavan_sonra_2.webp" alt="Sunrooflu Tavan Detay Bitmiş Hali" loading="lazy" />
           <div class="gal-cap">
             <strong>Bitmiş Tavan Detay İşçiliği</strong>
             <span>Sunroof ve lamba boşluklarında sıfır potluk, net kesim</span>
           </div>
         </div>
-        <div class="gal-card" onclick="openLb('./images/01_dis_cephe.jpg', 'Cintosun Oto Döşeme & Kaporta — Nazilli Yeni Sanayi 523. Sk.')">
+        <div class="gal-card" onclick="openLb('./images/01_dis_cephe.jpg', 'Cintosun Oto Döşeme & Kaporta, Nazilli Yeni Sanayi 523. Sk.')">
           <img src="./images/01_dis_cephe.webp" alt="Cintosun Oto Döşeme Nazilli Dış Cephe" loading="lazy" style="object-position: center 22%;" />
           <div class="gal-cap">
             <strong>Atölyemiz &amp; Dış Cephe</strong>
@@ -837,7 +842,7 @@
           <div class="info-cards" style="margin-top:0;">
             <div class="info-row">
               <span style="font-size:20px;">👤</span>
-              <div><strong>Yetkili Usta</strong>Engin Cintosun — Cintosun Oto Döşeme</div>
+              <div><strong>Yetkili Usta</strong>Engin Cintosun, Cintosun Oto Döşeme</div>
             </div>
             <div class="info-row">
               <span style="font-size:20px;">📞</span>
@@ -875,7 +880,7 @@
   </section>
 
   <footer>
-    <div class="container">© 2026 Cintosun Oto Döşeme (Engin Cintosun) • Nazilli / Aydın • Tüm Hakları Saklıdır.</div>
+    <div class="container">© 2027 Cintosun Oto Döşeme (Engin Cintosun) • Nazilli / Aydın • Tüm Hakları Saklıdır.</div>
   </footer>
 
   <a href="https://wa.me/905445289440?text=Merhaba%20Engin%20Usta%2C%20oto%20d%C3%B6%C5%9Feme%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="floating-wa">
@@ -902,6 +907,7 @@
     function closeLb() {
       document.getElementById('lb').classList.remove('open');
     }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
     function openWhatsApp() {
       const car = document.getElementById('carInfo').value.trim() || "Belirtilmedi";
       const srv = document.getElementById('servicePick').value;
